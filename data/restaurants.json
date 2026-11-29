@@ -1,38 +1,107 @@
 [
    {
-      "id": "sample-taqueria",
-      "name": "Sample Taqueria",
+      "id": "cambodian-thai",
+      "name": "Cambodian Thai",
+      "cuisine": "Asian",
+      "url": "https://cambodianthai.kwickmenu.com/",
+      "phone": "(574) 289-2877",
+      "description": "Pad see ew, Penang curry and Cambodian spring rolls.",
+      "price": 2
+   },
+   {
+      "id": "zing-japanese-fusion",
+      "name": "Zing Japanese Fusion",
+      "cuisine": "Asian",
+      "url": "https://www.zingmishawaka.com/",
+      "phone": "(574) 259-8888",
+      "description": "Sushi, hibachi and Japanese fusion in downtown Mishawaka.",
+      "price": 2
+   },
+   {
+      "id": "frankys-tacos",
+      "name": "Franky's Tacos",
       "cuisine": "Latino",
-      "url": "https://example.com/",
-      "phone": "(555) 010-1234",
-      "description": "Street tacos, burritos and fresh salsas.",
+      "url": "https://southbendmexicanrestaurant.com/",
+      "phone": "(574) 330-3502",
+      "description": "Street tacos, flautas and tres leches in River Park.",
       "price": 1
    },
    {
-      "id": "sample-noodle-house",
-      "name": "Sample Noodle House",
-      "cuisine": "Asian",
-      "url": "https://example.com/",
-      "phone": "(555) 010-2345",
-      "description": "Ramen, pho and dumplings.",
+      "id": "yellow-cat-cafe",
+      "name": "Yellow Cat Cafe",
+      "cuisine": "Breakfast",
+      "url": "https://yellowcatcafe.com/",
+      "phone": "(574) 233-2233",
+      "description": "Diner breakfasts, smoked pork chops and homemade pie.",
+      "price": 1
+   },
+   {
+      "id": "early-bird-eatery",
+      "name": "The Early Bird Eatery",
+      "cuisine": "Breakfast",
+      "url": "https://theearlybirdeatery.com/",
+      "phone": "(574) 208-3806",
+      "description": "Scratch-made breakfast and brunch with local ingredients.",
       "price": 2
    },
    {
-      "id": "sample-grill",
-      "name": "Sample Grill",
-      "cuisine": "American",
-      "url": "https://example.com/",
-      "phone": "(555) 010-3456",
-      "description": "Grilled chicken, salads and rice bowls.",
-      "price": 3
+      "id": "original-pancake-house",
+      "name": "The Original Pancake House",
+      "cuisine": "Breakfast",
+      "url": "https://www.originalpancakehouse.com/locations.html",
+      "phone": "(574) 232-3220",
+      "description": "The famous apple pancake, crepes and omelets.",
+      "price": 1
    },
    {
-      "id": "sample-trattoria",
-      "name": "Sample Trattoria",
+      "id": "halls-kitchen",
+      "name": "Hall's Kitchen",
+      "cuisine": "Pizza",
+      "url": "https://hallskitchen.com/",
+      "phone": "(574) 355-3534",
+      "description": "Hand-crafted pizza and oven-baked subs near IUSB.",
+      "price": 1
+   },
+   {
+      "id": "osteria-amici",
+      "name": "Osteria Amici",
       "cuisine": "Italian",
-      "url": "https://example.com/",
-      "phone": "(555) 010-4567",
-      "description": "Pasta, wood-fired pizza and salads.",
+      "url": "https://www.opentable.com/r/osteria-amici-south-bend",
+      "description": "Italian pasta, pizza and small plates on Eddy Street.",
       "price": 2
+   },
+   {
+      "id": "international-fresh-market",
+      "name": "International Fresh Market",
+      "cuisine": "Mediterranean",
+      "url": "https://www.instagram.com/freshmarketsouthbend/",
+      "description": "Mediterranean groceries, spices and a halal butcher.",
+      "price": 1
+   },
+   {
+      "id": "port-of-peri-peri",
+      "name": "The Port of Peri Peri",
+      "cuisine": "Mediterranean",
+      "url": "https://myperiperi.com/pppgranger",
+      "description": "Flame-grilled halal peri peri chicken, bowls and wraps.",
+      "price": 2
+   },
+   {
+      "id": "jinya-ramen-bar",
+      "name": "JINYA Ramen Bar",
+      "cuisine": "Asian",
+      "url": "https://www.jinyaramenbar.com/menu/in/south-bend/",
+      "phone": "(574) 807-9810",
+      "description": "Tonkotsu ramen and small plates at Eddy Street Commons.",
+      "price": 2
+   },
+   {
+      "id": "cre-asian",
+      "name": "Cre-Asian",
+      "cuisine": "Asian",
+      "url": "http://www.creasiansouthbend.com/",
+      "phone": "(574) 247-3000",
+      "description": "Vietnamese and Chinese: pho, spring rolls and stir-fries.",
+      "price": 1
    }
 ]

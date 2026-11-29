@@ -14,7 +14,7 @@
       "properties": {
          "id": {
             "type": "string",
-            "description": "Unique, lowercase, no spaces (e.g. \"sample-grill\"). Used to save prices, edits and deletes.",
+            "description": "Unique, lowercase, no spaces (e.g. \"halls-kitchen\"). Used to save prices, edits and deletes.",
             "pattern": "^[a-z0-9-]+$"
          },
          "name": {

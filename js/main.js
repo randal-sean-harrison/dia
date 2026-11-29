@@ -497,7 +497,7 @@ Dia.buildRestaurantFilters = function (all) {
    var count = function (list, test) { return $.grep(list, test).length; };
 
    var $type = $('#restaurant-filter').empty()
-      .append($('<option value=""></option>').text('All food types (' + atPrice.length + ')'));
+      .append($('<option value=""></option>').text('All food types'));
    $.each(types, function (i, type) {
       var n = count(atPrice, function (r) { return r.cuisine === type; });
       $('<option></option>').val(type).text(type + ' (' + n + ')').appendTo($type);
@@ -505,7 +505,7 @@ Dia.buildRestaurantFilters = function (all) {
    $type.val(cuisine);
 
    var $price = $('#restaurant-price-filter').empty()
-      .append($('<option value="0"></option>').text('Any price (' + ofType.length + ')'));
+      .append($('<option value="0"></option>').text('Any price'));
    $.each([1, 2, 3], function (i, level) {
       var n = count(ofType, function (r) { return r.price === level; });
       $('<option></option>').val(level).text(Dia.priceLabels[level] + ' (' + n + ')').appendTo($price);
