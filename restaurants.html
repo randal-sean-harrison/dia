@@ -43,9 +43,14 @@ rel="stylesheet">
 <div class="container page-gutter" id="wrapper">
    <h2 class="mt-4 mb-3 fw-bold page-title">Restaurants</h2>
 
-   <!-- "Reset filters" sets both drop-downs back to all (greyed out until one is changed) -->
-   <div class="restaurant-list text-end">
-      <button type="button" id="restaurant-reset" class="btn dia-reset mb-3" disabled>
+   <!-- "Export" emails the updated restaurants.json (greyed out until something was added, edited or deleted);
+        "Reset filters" sets both drop-downs back to all (greyed out until one is changed) -->
+   <div class="restaurant-list d-flex justify-content-end gap-2 mb-3">
+      <button type="button" id="restaurant-export" class="btn dia-reset" disabled
+         title="Copy the updated restaurant list to email it so it can be saved in the repo">
+         <i class="fa-solid fa-envelope me-1" aria-hidden="true"></i>Export <span class="export-count">(0)</span>
+      </button>
+      <button type="button" id="restaurant-reset" class="btn dia-reset" disabled>
          <i class="fa-solid fa-rotate-left me-1" aria-hidden="true"></i>Reset filters
       </button>
    </div>
@@ -148,6 +153,29 @@ rel="stylesheet">
             <button type="submit" class="btn btn-dia" id="restaurant-save">Add restaurant</button>
          </div>
       </form>
+   </div>
+</div>
+
+<!-- Export: copy the updated restaurants.json (with instructions) to paste into an email (filled in by js/main.js) -->
+<div class="modal fade" id="export-modal" tabindex="-1" aria-labelledby="export-title" aria-hidden="true">
+   <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+         <div class="modal-header">
+            <h2 class="modal-title fs-5 fw-bold" id="export-title">Export Updates</h2>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+         </div>
+         <div class="modal-body">
+            <ul class="export-list mb-3" id="export-list"></ul>
+            <p class="mb-0">Tap <strong>Copy &amp; Clear</strong> and paste the JSON into an email to
+               <span id="export-to"></span>.</p>
+            <p class="export-copied small fw-semibold mt-2 mb-0" id="export-copied" role="status" aria-live="polite"></p>
+         </div>
+         <div class="modal-footer">
+            <button type="button" class="btn btn-dia" id="export-copy">
+               <i class="fa-regular fa-copy me-1" aria-hidden="true"></i>Copy &amp; Clear
+            </button>
+         </div>
+      </div>
    </div>
 </div>
 

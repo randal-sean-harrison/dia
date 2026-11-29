@@ -546,6 +546,7 @@ body {
 
 .restaurant-desc {
    color: var(--bs-secondary-color);
+   margin-top: .5rem;      /* a little room below the name and food-type badge */
    margin-bottom: .5rem;
 }
 

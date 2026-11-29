@@ -179,6 +179,7 @@ Dia.buildGroceryList = function ($list) {
    $.getJSON('data/groceries.json')
       .done(function (items) {
          Dia.groceryBase = items;
+         Dia.pruneGroceryChanges();
          Dia.renderGroceries($list);
       })
       .fail(function () {
@@ -192,11 +193,63 @@ Dia.hiddenGroceries = function () {
    return Dia.store.get('groceryHidden', []);
 };
 
-Dia.renderGroceries = function ($list) {
+// The list as it should be saved: JSON items (minus deleted ones), then added ones
+Dia.groceries = function () {
    var hidden = Dia.hiddenGroceries();
-   var items = Dia.groceryBase.filter(function (item) {
+   return Dia.groceryBase.filter(function (item) {
       return hidden.indexOf(item.id) === -1;
    }).concat(Dia.addedGroceries());
+};
+
+/* ---------- Shopping export: email the updated groceries.json ---------- */
+
+// Same idea as Restaurants: added and deleted items live only in this browser until
+// they're exported and published. Ticked boxes aren't changes to the list, so they don't count.
+Dia.groceryFields = ['id', 'name', 'type', 'calories', 'serving'];
+
+// Drop saved changes that data/groceries.json already has (i.e. after an export was published)
+Dia.pruneGroceryChanges = function () {
+   var baseIds = $.map(Dia.groceryBase, function (item) { return item.id; });
+   Dia.store.set('groceryAdded', $.grep(Dia.addedGroceries(), function (item) { return baseIds.indexOf(item.id) === -1; }));
+   Dia.store.set('groceryHidden', $.grep(Dia.hiddenGroceries(), function (id) { return baseIds.indexOf(id) !== -1; }));
+};
+
+// One item as it's saved: same field order as the file
+Dia.cleanGrocery = function (item) {
+   var out = {};
+   $.each(Dia.groceryFields, function (i, k) {
+      if (item[k] !== undefined && item[k] !== '') { out[k] = item[k]; }
+   });
+   return out;
+};
+
+// What changed since the last export (or since the file, if nothing was exported yet), by name
+Dia.groceryChanges = function () {
+   var base = $.map(Dia.groceryBase, Dia.cleanGrocery);
+   return Dia.diffLists(Dia.exportReference('groceriesExported', base), $.map(Dia.groceries(), Dia.cleanGrocery));
+};
+
+Dia.groceriesJSON = function () {
+   return JSON.stringify($.map(Dia.groceries(), Dia.cleanGrocery), null, 3) + '\n';
+};
+
+$(document).on('click', '#grocery-export', function () {
+   Dia.showExport({
+      what: 'item',
+      file: 'groceries.json',
+      page: 'Shopping',
+      changes: Dia.groceryChanges(),
+      json: Dia.groceriesJSON(),
+      cleared: function () {
+         Dia.markExported('groceriesExported', $.map(Dia.groceryBase, Dia.cleanGrocery), $.map(Dia.groceries(), Dia.cleanGrocery));
+         Dia.renderGroceries($('#grocery-list'));
+      }
+   });
+});
+
+Dia.renderGroceries = function ($list) {
+   var items = Dia.groceries();
+   Dia.updateExportButton($('#grocery-export'), Dia.exportCount(Dia.groceryChanges()));
    $list.empty();
 
    if (!items.length) {
@@ -400,7 +453,7 @@ Dia.restaurantsEdited = function () { return Dia.store.get('restaurantsEdited', 
 Dia.restaurantsHidden = function () { return Dia.store.get('restaurantsHidden', []); };
 Dia.restaurantPrices = function () { return Dia.store.get('restaurantPrices', {}); };
 
-// The list as shown: JSON restaurants (in file order, with edits, minus deleted ones), then added ones
+// The list as shown: JSON restaurants (with edits, minus deleted ones) plus added ones, alphabetical by name
 Dia.restaurants = function () {
    var edited = Dia.restaurantsEdited();
    var hidden = Dia.restaurantsHidden();
@@ -413,7 +466,14 @@ Dia.restaurants = function () {
    return $.map(list, function (r) {
       var price = prices.hasOwnProperty(r.id) ? prices[r.id] : (r.price || 0);
       return $.extend({}, r, { price: price });
+   }).sort(function (a, b) {
+      return Dia.sortName(a.name).localeCompare(Dia.sortName(b.name), 'en', { sensitivity: 'base' });
    });
+};
+
+// Alphabetical by name, ignoring a leading "The" ("The Early Bird Eatery" sorts under E)
+Dia.sortName = function (name) {
+   return (name || '').replace(/^the\s+/i, '');
 };
 
 Dia.findRestaurant = function (id) {
@@ -424,6 +484,219 @@ Dia.setRestaurantPrice = function (id, price) {
    var prices = Dia.restaurantPrices();
    prices[id] = price;
    Dia.store.set('restaurantPrices', prices);
+};
+
+/* ---------- Restaurants export: email the updated restaurants.json ---------- */
+
+// Changes made in the app live only in this browser. "Export" copies the whole updated list to
+// email, ready to paste over data/restaurants.json in the repo, and resets the count to 0.
+// Once the new file is published, the saved changes match it and are cleared here automatically.
+Dia.exportEmail = 'rharriso@nd.edu';
+Dia.restaurantFields = ['id', 'name', 'cuisine', 'url', 'phone', 'description', 'price'];
+
+Dia.sameRestaurant = function (a, b) {
+   return $.grep(['name', 'cuisine', 'url', 'phone', 'description'], function (k) {
+      return (a[k] || '') !== (b[k] || '');
+   }).length === 0;
+};
+
+// Drop saved changes that data/restaurants.json already has (i.e. after an export was published)
+Dia.pruneRestaurantChanges = function () {
+   var base = {};
+   $.each(Dia.restaurantBase, function (i, r) { base[r.id] = r; });
+
+   var added = $.grep(Dia.restaurantsAdded(), function (r) { return !base[r.id]; });
+   var addedIds = $.map(added, function (r) { return r.id; });
+
+   var edited = Dia.restaurantsEdited();
+   $.each(edited, function (id, r) {
+      if (!base[id] || Dia.sameRestaurant(base[id], r)) { delete edited[id]; }
+   });
+
+   var hidden = $.grep(Dia.restaurantsHidden(), function (id) { return !!base[id]; });
+
+   var prices = Dia.restaurantPrices();
+   $.each(prices, function (id, price) {
+      var keep = base[id] ? price !== (base[id].price || 0) : addedIds.indexOf(id) !== -1;
+      if (!keep) { delete prices[id]; }
+   });
+
+   Dia.store.set('restaurantsAdded', added);
+   Dia.store.set('restaurantsEdited', edited);
+   Dia.store.set('restaurantsHidden', hidden);
+   Dia.store.set('restaurantPrices', prices);
+};
+
+// What changed since the last export (or since the file, if nothing was exported yet), by name
+Dia.restaurantChanges = function () {
+   var base = $.map(Dia.restaurantBase, Dia.cleanRestaurant);
+   return Dia.diffLists(Dia.exportReference('restaurantsExported', base), JSON.parse(Dia.restaurantsJSON()));
+};
+
+Dia.restaurantChangeCount = function () {
+   return Dia.exportCount(Dia.restaurantChanges());
+};
+
+Dia.updateRestaurantExport = function () {
+   Dia.updateExportButton($('#restaurant-export'), Dia.restaurantChangeCount());
+};
+
+// One restaurant as it's saved: same field order as the file, no price when it's not set
+Dia.cleanRestaurant = function (r) {
+   var out = {};
+   $.each(Dia.restaurantFields, function (i, k) {
+      if (r[k] !== undefined && r[k] !== '' && !(k === 'price' && !r[k])) { out[k] = r[k]; }
+   });
+   return out;
+};
+
+// The full list as it should be saved
+Dia.restaurantsJSON = function () {
+   return JSON.stringify($.map(Dia.restaurants(), Dia.cleanRestaurant), null, 3) + '\n';
+};
+
+// What gets copied for Restaurants
+Dia.restaurantExport = function () {
+   return {
+      what: 'restaurant',
+      file: 'restaurants.json',
+      page: 'Restaurants',
+      changes: Dia.restaurantChanges(),
+      json: Dia.restaurantsJSON(),
+      cleared: function () {
+         Dia.markExported('restaurantsExported', $.map(Dia.restaurantBase, Dia.cleanRestaurant), JSON.parse(Dia.restaurantsJSON()));
+         Dia.renderRestaurants($('#restaurant-list'));
+      }
+   };
+};
+
+$(document).on('click', '#restaurant-export', function () {
+   Dia.showExport(Dia.restaurantExport());
+});
+
+/* ---------- Export dialog (shared by Restaurants and Shopping) ---------- */
+
+// spec = { what: 'restaurant', file: 'restaurants.json', page: 'Restaurants',
+//          changes: { added: [names], edited: [names], deleted: [names] }, json: '...' }
+Dia.exportCount = function (changes) {
+   return changes.added.length + (changes.edited || []).length + changes.deleted.length;
+};
+
+// After "Copy & Clear", the copied list is remembered as the new starting point, so the count
+// goes back to 0 while everything stays on screen. When a new version of the JSON file is
+// published, that starting point is dropped and the file is used again.
+//   key: 'restaurantsExported' or 'groceriesExported'; base: the file's list
+Dia.exportReference = function (key, base) {
+   var saved = Dia.store.get(key, null);
+   if (saved && saved.base === JSON.stringify(base)) { return saved.list; }
+   if (saved) { Dia.store.set(key, null); }   // the file changed since: it's the new starting point
+   return base;
+};
+
+Dia.markExported = function (key, base, list) {
+   Dia.store.set(key, { base: JSON.stringify(base), list: list });
+};
+
+// Added / edited / deleted between two lists of {id, name, ...}
+Dia.diffLists = function (before, after) {
+   var byId = function (list) { var m = {}; $.each(list, function (i, x) { m[x.id] = x; }); return m; };
+   var was = byId(before), now = byId(after);
+   var changes = { added: [], edited: [], deleted: [] };
+   $.each(after, function (i, x) {
+      if (!was[x.id]) { changes.added.push(x.name); }
+      else if (JSON.stringify(was[x.id]) !== JSON.stringify(x)) { changes.edited.push(x.name); }
+   });
+   $.each(before, function (i, x) {
+      if (!now[x.id]) { changes.deleted.push(x.name); }
+   });
+   return changes;
+};
+
+// Shows the change count on an Export button, greyed out at 0
+Dia.updateExportButton = function ($btn, n) {
+   $btn.prop('disabled', n === 0)
+      .attr('aria-label', 'Export ' + n + ' change' + (n === 1 ? '' : 's'))
+      .find('.export-count').text('(' + n + ')');
+};
+
+// The email text: subject, a summary, how to publish, then the JSON between START and END lines
+Dia.exportText = function (spec) {
+   var c = spec.changes;
+   var n = Dia.exportCount(c);
+   var plural = function (k) { return k + ' ' + spec.what + (k === 1 ? '' : 's'); };
+   var today = new Date().toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
+   var lines = [
+      'To: ' + Dia.exportEmail,
+      'Subject: Día ' + spec.file + ': ' + n + ' change' + (n === 1 ? '' : 's') + ' (' + today + ')',
+      '',
+      'Día ' + spec.page + ' changes, ' + today + ': ' + plural(n) + ' changed.',
+      ''
+   ];
+   if (c.added.length) { lines.push('Added: ' + c.added.join(', ')); }
+   if (c.edited && c.edited.length) { lines.push('Edited: ' + c.edited.join(', ')); }
+   if (c.deleted.length) { lines.push('Deleted: ' + c.deleted.join(', ')); }
+   lines.push(
+      '',
+      'HOW TO PUBLISH THESE CHANGES',
+      '1. Copy everything between the START and END lines below (not the lines themselves).',
+      '2. Open data/' + spec.file + ' in the dia repo, either in your editor or on GitHub.com (tap the pencil icon to edit).',
+      '3. Select everything in the file and paste over it.',
+      '4. Commit and push (e.g. "Update ' + spec.page.toLowerCase() + '"). GitHub Pages republishes in about a minute.',
+      '',
+      'If something looks wrong, fix it in the file before you commit. Nothing changes on the site until you push.',
+      '',
+      '----- START ' + spec.file + ' -----',
+      spec.json.replace(/\n$/, ''),
+      '----- END ' + spec.file + ' -----'
+   );
+   return lines.join('\n');
+};
+
+// Export opens a dialog listing the changes. "Copy & Clear" copies the email text above,
+// ready to paste into a new email, then closes the dialog and resets the count to 0.
+Dia.currentExport = null;
+
+Dia.showExport = function (spec) {
+   var c = spec.changes;
+   if (!Dia.exportCount(c)) { return; }
+   Dia.currentExport = spec;
+
+   var $list = $('#export-list').empty();
+   $.each([['Added', c.added], ['Edited', c.edited || []], ['Deleted', c.deleted]], function (i, group) {
+      if (group[1].length) {
+         $('<li></li>').append($('<strong></strong>').text(group[0] + ': '))
+            .append(document.createTextNode(group[1].join(', '))).appendTo($list);
+      }
+   });
+   $('#export-to').text(Dia.exportEmail);
+   $('#export-copied').text('');
+   bootstrap.Modal.getOrCreateInstance(document.getElementById('export-modal')).show();
+};
+
+$(document).on('click', '#export-copy', function () {
+   if (!Dia.currentExport) { return; }
+   var spec = Dia.currentExport;
+   var text = Dia.exportText(spec);
+   var done = function () {
+      spec.cleared();
+      Dia.currentExport = null;
+      bootstrap.Modal.getOrCreateInstance(document.getElementById('export-modal')).hide();
+   };
+
+   if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(text).then(done, function () { Dia.copyFallback(text, done); });
+   } else {
+      Dia.copyFallback(text, done);
+   }
+});
+
+// Older browsers / plain http: copy through a hidden text box
+Dia.copyFallback = function (text, done) {
+   var $t = $('<textarea readonly></textarea>').val(text).css({ position: 'fixed', top: 0, left: '-9999px' }).appendTo('body');
+   $t[0].select();
+   try { document.execCommand('copy'); done(); }
+   catch (e) { $('#export-copied').text('Couldn’t copy. Please try again.'); }
+   $t.remove();
 };
 
 // "(555) 010-1234" -> "tel:5550101234"
@@ -460,6 +733,7 @@ Dia.buildRestaurantList = function ($list) {
    $.getJSON('data/restaurants.json')
       .done(function (items) {
          Dia.restaurantBase = items;
+         Dia.pruneRestaurantChanges();
          Dia.renderRestaurants($list);
       })
       .fail(function () {
@@ -535,6 +809,7 @@ $(document).on('change', '#restaurant-price-filter', function () {
 Dia.renderRestaurants = function ($list) {
    var all = Dia.restaurants();
    var f = Dia.buildRestaurantFilters(all);
+   Dia.updateRestaurantExport();
    var items = $.grep(all, function (r) {
       return Dia.matchesCuisine(r, f.cuisine) && Dia.matchesPrice(r, f.price);
    });
@@ -606,6 +881,7 @@ $(document).on('click', '#restaurant-list .price-btn', function () {
    var price = Dia.priceValue($btn);
    Dia.setRestaurantPrice($price.data('id'), price);
    Dia.fillPrice($price, price);
+   Dia.updateRestaurantExport();
 });
 
 // $ taps in the form just change the form
