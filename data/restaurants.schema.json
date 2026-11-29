@@ -1,0 +1,50 @@
+{
+   "$schema": "https://json-schema.org/draft/2020-12/schema",
+   "title": "Día restaurants",
+   "description": "Local restaurants, shown as cards on restaurants.html.",
+   "type": "array",
+   "items": {
+      "type": "object",
+      "required": [
+         "id",
+         "name",
+         "description"
+      ],
+      "additionalProperties": false,
+      "properties": {
+         "id": {
+            "type": "string",
+            "description": "Unique, lowercase, no spaces (e.g. \"sample-grill\"). Used to save prices, edits and deletes.",
+            "pattern": "^[a-z0-9-]+$"
+         },
+         "name": {
+            "type": "string",
+            "description": "Restaurant name. Shown as a link to the website."
+         },
+         "cuisine": {
+            "type": "string",
+            "description": "Type of food, shown as a label on the card and used by the \"Food type\" filter (e.g. \"Thai\", \"Korean\", \"American\")."
+         },
+         "url": {
+            "type": "string",
+            "format": "uri",
+            "description": "The restaurant's website (e.g. \"https://example.com/\")."
+         },
+         "phone": {
+            "type": "string",
+            "description": "Phone number as you'd like it shown (e.g. \"(555) 010-1234\"). Tapping it calls the restaurant."
+         },
+         "description": {
+            "type": "string",
+            "maxLength": 80,
+            "description": "Very short summary of the food (e.g. \"Ramen, pho and dumplings.\")."
+         },
+         "price": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 3,
+            "description": "Price level: 1 = $, 2 = $$, 3 = $$$ (0 or left out = not set)."
+         }
+      }
+   }
+}

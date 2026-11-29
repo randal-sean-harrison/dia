@@ -1,0 +1,30 @@
+[
+   {
+      "id": "apples",
+      "name": "Apples",
+      "type": "Produce",
+      "calories": 95,
+      "serving": "1 medium apple (182 g)"
+   },
+   {
+      "id": "salad",
+      "name": "Salad",
+      "type": "Produce",
+      "calories": 20,
+      "serving": "2 cups mixed greens (85 g)"
+   },
+   {
+      "id": "scones",
+      "name": "Scones",
+      "type": "Bakery",
+      "calories": 260,
+      "serving": "1 plain scone (70 g)"
+   },
+   {
+      "id": "chicken-thighs",
+      "name": "Chicken thighs",
+      "type": "Meat",
+      "calories": 140,
+      "serving": "4 oz boneless, skinless, raw (112 g)"
+   }
+]

@@ -1,0 +1,34 @@
+{
+   "$schema": "https://json-schema.org/draft/2020-12/schema",
+   "title": "Día dishes for one meal",
+   "description": "One file per page, e.g. data/meals/monday-breakfast.json for monday-breakfast.html. Dishes show in the order listed.",
+   "type": "array",
+   "items": {
+      "type": "object",
+      "required": [
+         "id",
+         "name"
+      ],
+      "additionalProperties": false,
+      "properties": {
+         "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9-]+$",
+            "description": "Unique on this page, lowercase, no spaces (e.g. \"oatmeal-with-berries\"). Used to save order, edits and deletes."
+         },
+         "name": {
+            "type": "string",
+            "description": "Name of the dish (e.g. \"Oatmeal with berries\")."
+         },
+         "description": {
+            "type": "string",
+            "maxLength": 120,
+            "description": "Short description of the dish."
+         },
+         "recipe": {
+            "type": "string",
+            "description": "Basic recipe as plain text. Line breaks are kept."
+         }
+      }
+   }
+}

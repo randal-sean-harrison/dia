@@ -1,0 +1,14 @@
+[
+   {
+      "id": "grilled-chicken-salad",
+      "name": "Grilled chicken salad",
+      "description": "Mixed greens, sliced chicken, cucumber and a light vinaigrette.",
+      "recipe": "1. Season a chicken breast with salt, pepper and garlic powder.\n2. Grill 6–7 minutes per side, rest 5 minutes, then slice.\n3. Toss 2 cups greens with cucumber and tomato.\n4. Top with chicken and 1 tbsp vinaigrette."
+   },
+   {
+      "id": "turkey-wrap",
+      "name": "Turkey wrap",
+      "description": "Whole-wheat wrap with turkey, hummus and crunchy veggies.",
+      "recipe": "1. Spread 2 tbsp hummus on a whole-wheat tortilla.\n2. Layer 3 oz sliced turkey, lettuce, shredded carrot and cucumber.\n3. Roll tightly and cut in half."
+   }
+]

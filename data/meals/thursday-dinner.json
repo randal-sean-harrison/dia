@@ -1,0 +1,14 @@
+[
+   {
+      "id": "salmon-rice-and-broccoli",
+      "name": "Salmon, rice and broccoli",
+      "description": "Baked salmon with brown rice and steamed broccoli.",
+      "recipe": "1. Heat the oven to 400°F (200°C).\n2. Season a salmon fillet with salt, pepper and lemon; bake 12–15 minutes.\n3. Cook 1/2 cup brown rice as the package says.\n4. Steam broccoli 5 minutes and serve together."
+   },
+   {
+      "id": "chicken-stir-fry",
+      "name": "Chicken stir-fry",
+      "description": "Chicken and mixed vegetables in a quick soy-ginger sauce.",
+      "recipe": "1. Slice a chicken breast into strips.\n2. Stir-fry in 1 tbsp oil for 5 minutes until cooked through.\n3. Add 2 cups mixed vegetables; cook 3–4 minutes.\n4. Stir in 2 tbsp soy sauce and 1 tsp grated ginger. Serve over rice."
+   }
+]

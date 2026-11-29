@@ -1,0 +1,35 @@
+{
+   "$schema": "https://json-schema.org/draft/2020-12/schema",
+   "title": "Día grocery list",
+   "description": "Items to buy at the grocery store. The page groups items by type so you can shop one store section at a time.",
+   "type": "array",
+   "items": {
+      "type": "object",
+      "required": ["id", "name", "type"],
+      "additionalProperties": false,
+      "properties": {
+         "id": {
+            "type": "string",
+            "description": "Unique, lowercase, no spaces (e.g. \"chicken-thighs\"). Used to save things like checked-off items.",
+            "pattern": "^[a-z0-9-]+$"
+         },
+         "name": {
+            "type": "string",
+            "description": "What to buy, as shown on the list (e.g. \"Apples\")."
+         },
+         "type": {
+            "type": "string",
+            "description": "Store section (e.g. \"Produce\", \"Bakery\", \"Meat\", \"Dairy\", \"Frozen\", \"Pantry\")."
+         },
+         "calories": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Approximate calories for one serving. Leave out if unknown."
+         },
+         "serving": {
+            "type": "string",
+            "description": "The serving the calories refer to (e.g. \"1 medium apple (182 g)\")."
+         }
+      }
+   }
+}

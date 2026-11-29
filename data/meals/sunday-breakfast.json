@@ -1,0 +1,14 @@
+[
+   {
+      "id": "oatmeal-with-berries",
+      "name": "Oatmeal with berries",
+      "description": "Warm rolled oats topped with fresh berries and a drizzle of honey.",
+      "recipe": "1. Bring 1 cup water or milk to a boil.\n2. Stir in 1/2 cup rolled oats and a pinch of salt.\n3. Simmer 5 minutes, stirring now and then.\n4. Top with 1/2 cup berries and 1 tsp honey."
+   },
+   {
+      "id": "veggie-scrambled-eggs",
+      "name": "Veggie scrambled eggs",
+      "description": "Fluffy eggs with spinach, peppers and onion.",
+      "recipe": "1. Whisk 2 eggs with a pinch of salt and pepper.\n2. Sauté a handful of spinach, diced pepper and onion in 1 tsp oil for 3 minutes.\n3. Pour in the eggs and stir gently over low heat until just set."
+   }
+]

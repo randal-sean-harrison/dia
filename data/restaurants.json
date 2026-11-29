@@ -1,0 +1,38 @@
+[
+   {
+      "id": "sample-taqueria",
+      "name": "Sample Taqueria",
+      "cuisine": "Latino",
+      "url": "https://example.com/",
+      "phone": "(555) 010-1234",
+      "description": "Street tacos, burritos and fresh salsas.",
+      "price": 1
+   },
+   {
+      "id": "sample-noodle-house",
+      "name": "Sample Noodle House",
+      "cuisine": "Asian",
+      "url": "https://example.com/",
+      "phone": "(555) 010-2345",
+      "description": "Ramen, pho and dumplings.",
+      "price": 2
+   },
+   {
+      "id": "sample-grill",
+      "name": "Sample Grill",
+      "cuisine": "American",
+      "url": "https://example.com/",
+      "phone": "(555) 010-3456",
+      "description": "Grilled chicken, salads and rice bowls.",
+      "price": 3
+   },
+   {
+      "id": "sample-trattoria",
+      "name": "Sample Trattoria",
+      "cuisine": "Italian",
+      "url": "https://example.com/",
+      "phone": "(555) 010-4567",
+      "description": "Pasta, wood-fired pizza and salads.",
+      "price": 2
+   }
+]

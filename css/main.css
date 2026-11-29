@@ -1,0 +1,817 @@
+/* Día — main.css (mobile first) */
+
+:root {
+   --dia-orange: #DD7119;          /* the one brand orange (matches the logo) */
+   --dia-orange-tint: #FBEEE3;     /* very light #DD7119, for soft backgrounds */
+   --dia-orange-rgb: 221, 113, 25; /* for see-through orange, e.g. focus rings */
+   --dia-bg: #F0F3F6;
+
+   /* Orange is the "you can tap this" color: plain links use it too */
+   --bs-link-color: #DD7119;
+   --bs-link-color-rgb: 221, 113, 25;
+   --bs-link-hover-color: #AE570D;
+   --bs-link-hover-color-rgb: 174, 87, 13;
+
+   /* Figtree everywhere: Bootstrap reads these for body text, headings, buttons, etc. */
+   --bs-body-font-family: 'Figtree', system-ui, sans-serif;
+   --bs-font-sans-serif: 'Figtree', system-ui, sans-serif;
+}
+
+body,
+button,
+input,
+select,
+textarea {
+   font-family: 'Figtree', system-ui, sans-serif;
+}
+
+body {
+   background-color: var(--dia-bg);
+   /* stack navbar / content / footer so the footer sits at the bottom of short pages */
+   min-height: 100vh;
+   display: flex;
+   flex-direction: column;
+}
+
+#wrapper {
+   padding-bottom: 2rem;
+}
+
+/* Footer (built in js/main.js) */
+.footer-dia {
+   /* Button bar + copyright, pinned together to the bottom of the screen.
+      js/main.js pads the body so nothing hides behind it. */
+   position: fixed;
+   left: 0;
+   right: 0;
+   bottom: 0;
+   z-index: 1030;
+   background-color: #000;
+}
+
+/* Bottom nav: Back / Menus / Shopping */
+.footer-nav {
+   padding: .5rem .5rem .3rem;
+   border-top: 1px solid rgba(255, 255, 255, .12);
+}
+
+.footer-nav-btn {
+   flex: 1;
+   display: flex;
+   flex-direction: column;
+   align-items: center;
+   gap: .2rem;
+   padding: .4rem 0;
+   background: none;
+   border: 0;
+   border-radius: .5rem;
+   color: var(--dia-orange);
+   text-decoration: none;
+   font-size: 1.4rem;
+}
+
+.footer-nav-btn:hover,
+.footer-nav-btn:focus-visible {
+   color: #fff;
+   background-color: rgba(255, 255, 255, .08);
+}
+
+.footer-nav-btn.active {
+   color: #fff;
+}
+
+.footer-nav-label {
+   font-size: .75rem;
+   font-weight: 600;
+}
+
+/* Copyright line */
+.footer-copy {
+   text-align: center;
+   color: #6C757D;   /* medium gray: readable, but quiet */
+   font-size: .8rem;
+   padding-top: .75rem;   /* space between the buttons and the copyright */
+   padding-bottom: calc(.45rem + env(safe-area-inset-bottom));
+}
+
+/* Navbar */
+.navbar-dia {
+   background-color: #000;
+   padding-top: 1.25rem;
+   padding-bottom: 1.25rem;
+}
+
+.navbar-dia .navbar-brand {
+   font-size: 2.25rem !important;   /* overrides Bootstrap's fs-3 */
+}
+
+.navbar-brand {
+   font-weight: 800;
+   color: var(--dia-orange) !important;
+   display: flex;
+   align-items: center;
+}
+
+.brand-logo {
+   height: 44px;   /* img/dia-logo.png: the "Dia" wordmark, trimmed from img/Dia.png */
+   width: auto;
+}
+
+/* Home */
+.home-actions {
+   max-width: 420px;
+}
+
+.home-btn-icon {
+   font-size: 1.5rem;
+   margin-right: .5rem;
+   vertical-align: middle;
+}
+
+/* Brand buttons */
+.btn-outline-dia {
+   --bs-btn-color: var(--dia-orange);
+   --bs-btn-bg: #fff;
+   --bs-btn-border-color: var(--dia-orange);
+   --bs-btn-hover-color: #fff;
+   --bs-btn-hover-bg: var(--dia-orange);
+   --bs-btn-hover-border-color: var(--dia-orange);
+   --bs-btn-active-color: #fff;
+   --bs-btn-active-bg: var(--dia-orange);
+   --bs-btn-active-border-color: var(--dia-orange);
+   font-weight: 700;
+   border-width: 2px;
+}
+
+/* Page gutter and title (Menus page) */
+.page-gutter {
+   padding-left: 1.5rem;
+   padding-right: 1.5rem;
+}
+
+.page-title {
+   text-align: center;
+   text-transform: uppercase;
+   letter-spacing: .06em;
+   color: #000;   /* page titles are black */
+}
+
+/* Menus accordion */
+#days-accordion {
+   /* Open day: black header, white day name, white chevron */
+   --bs-accordion-active-bg: #000;
+   --bs-accordion-active-color: #fff;
+   --bs-accordion-btn-active-icon: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpath d='M2 5L8 11L14 5'/%3e%3c/svg%3e");
+   --bs-accordion-btn-focus-box-shadow: 0 0 0 .25rem rgba(var(--dia-orange-rgb), .25);
+   max-width: 720px;
+}
+
+#days-accordion .accordion-button {
+   font-size: 1.15rem;
+   font-weight: 700;
+   padding-top: 1.1rem;
+   padding-bottom: 1.1rem;
+}
+
+/* Each day is its own rounded card with a gap between them */
+#days-accordion .accordion-item {
+   margin-bottom: .6rem;
+   border: var(--bs-accordion-border-width) solid var(--bs-accordion-border-color);
+   border-radius: var(--bs-accordion-border-radius);
+   overflow: hidden;
+   box-shadow: 0 1px 2px rgba(0, 0, 0, .05);
+}
+
+#days-accordion .accordion-item:last-child {
+   margin-bottom: 0;
+}
+
+#days-accordion .accordion-button,
+#days-accordion .accordion-button.collapsed {
+   border-radius: 0;   /* the item's rounded corners do the work */
+}
+
+/* Day names: all caps, a bit larger */
+.day-label {
+   text-transform: uppercase;
+   font-size: 1.3rem;
+   letter-spacing: .04em;
+}
+
+.day-icon {
+   font-size: 1.35rem;
+   line-height: 1;
+   width: 2rem;
+   text-align: center;
+   color: #343A40;   /* dark gray */
+   opacity: .5;
+}
+
+#days-accordion .list-group-item {
+   padding: 1rem 1.25rem 1rem 4.25rem;   /* lines meal names up under the day name */
+   font-size: 1.15rem;
+   font-weight: 600;   /* semibold (the chevrons follow this too) */
+}
+
+/* White chevron in an orange circle */
+.meal-chevron {
+   display: inline-flex;
+   align-items: center;
+   justify-content: center;
+   flex-shrink: 0;
+   width: 1.5rem;
+   height: 1.5rem;
+   border-radius: 50%;
+   background-color: var(--dia-orange);
+   color: #fff !important;
+   font-size: .95rem;
+   line-height: 1;
+}
+
+.meal-chevron i {
+   margin-left: .1rem;   /* optical centering */
+}
+
+#days-accordion .accordion-body .list-group-item:hover .meal-chevron,
+#days-accordion .accordion-body .list-group-item:focus .meal-chevron {
+   background-color: #AE570D;
+}
+
+/* Larger screens */
+@media (min-width: 768px) {
+   #days-accordion,
+   .home-actions {
+      margin-left: auto;
+      margin-right: auto;
+   }
+}
+
+/* Shopping list (built in js/main.js) */
+.grocery-list {
+   max-width: 720px;
+}
+
+.grocery-section-title {
+   font-size: 1.1rem;
+   font-weight: 800;
+   text-transform: uppercase;
+   letter-spacing: .04em;
+   color: #000;   /* section headings are black, like page titles */
+   display: flex;
+   align-items: center;
+   margin-bottom: .6rem;
+}
+
+.grocery-count {
+   background-color: #CED4DA;   /* light gray (Bootstrap gray-400) */
+   color: #495057;              /* dark gray number, easy to read */
+   font-size: .75rem;
+}
+
+.grocery-items {
+   border-radius: var(--bs-border-radius);
+}
+
+.grocery-item {
+   padding: .9rem 1.1rem;
+}
+
+.grocery-name {
+   font-size: 1.1rem;
+   font-weight: 700;
+}
+
+.grocery-serving {
+   font-size: .875rem;
+   color: var(--bs-secondary-color);
+}
+
+.grocery-calories {
+   flex-shrink: 0;
+   font-weight: 700;
+   font-size: .9rem;
+   color: var(--dia-orange);
+   background-color: var(--dia-orange-tint);
+   border-radius: 50rem;
+   padding: .3rem .75rem;
+}
+
+@media (min-width: 768px) {
+   .grocery-list {
+      margin-left: auto;
+      margin-right: auto;
+   }
+}
+
+/* Checking off grocery items */
+.grocery-label {
+   cursor: pointer;
+   margin: 0;
+}
+
+.grocery-check {
+   width: 1.5rem;
+   height: 1.5rem;
+   flex-shrink: 0;
+   margin-top: 0;
+   border: 2px solid var(--dia-orange);   /* orange: tappable */
+   cursor: pointer;
+}
+
+.grocery-check:checked {
+   background-color: var(--dia-orange);
+   border-color: var(--dia-orange);
+}
+
+.grocery-check:focus {
+   border-color: var(--dia-orange);
+   box-shadow: 0 0 0 .25rem rgba(var(--dia-orange-rgb), .25);
+}
+
+.grocery-item.is-checked {
+   background-color: #F7F8FA;
+}
+
+.grocery-item.is-checked .grocery-name {
+   text-decoration: line-through;
+   color: var(--bs-secondary-color);
+}
+
+.grocery-item.is-checked .grocery-serving,
+.grocery-item.is-checked .grocery-calories {
+   opacity: .5;
+}
+
+/* Open day: light gray icon on the black header */
+#days-accordion .accordion-button:not(.collapsed) .day-icon {
+   color: #CED4DA;
+   opacity: 1;
+}
+
+/* Open day's Breakfast / Lunch / Dinner / Snacks: same colors as Bootstrap's .alert-secondary */
+#days-accordion .accordion-body .list-group-item {
+   background-color: var(--bs-secondary-bg-subtle);
+   color: var(--dia-orange);   /* orange: tappable */
+   border-color: var(--bs-secondary-border-subtle);
+}
+
+#days-accordion .accordion-body .list-group-item:hover,
+#days-accordion .accordion-body .list-group-item:focus {
+   color: #AE570D;
+}
+
+
+#days-accordion .accordion-body .list-group-item:hover,
+#days-accordion .accordion-body .list-group-item:focus {
+   background-color: #D3D6D8;   /* a shade darker on hover/tap */
+}
+
+/* Filled orange button (e.g. "Add to list") */
+.btn-dia {
+   --bs-btn-color: #fff;
+   --bs-btn-bg: var(--dia-orange);
+   --bs-btn-border-color: var(--dia-orange);
+   --bs-btn-hover-color: #fff;
+   --bs-btn-hover-bg: var(--dia-orange);
+   --bs-btn-hover-border-color: var(--dia-orange);
+   --bs-btn-active-color: #fff;
+   --bs-btn-active-bg: var(--dia-orange);
+   --bs-btn-active-border-color: var(--dia-orange);
+   --bs-btn-focus-shadow-rgb: var(--dia-orange-rgb);
+   font-weight: 700;
+}
+
+/* Floating orange "add" button (Shopping and Restaurants pages).
+   --footer-h is set by js/main.js so the button always sits just above the pinned footer. */
+.grocery-fab,
+.dia-fab {
+   position: fixed;
+   right: 1.25rem;
+   bottom: calc(var(--footer-h, 7rem) + 1rem);
+   z-index: 1040;
+   width: 3.75rem;
+   height: 3.75rem;
+   border-radius: 50%;
+   border: 0;
+   background-color: var(--dia-orange);   /* orange: tappable */
+   color: #fff;
+   font-size: 1.5rem;
+   box-shadow: 0 4px 12px rgba(0, 0, 0, .3);
+   display: flex;
+   align-items: center;
+   justify-content: center;
+   transition: transform .15s ease;
+}
+
+.grocery-fab:hover,
+.grocery-fab:focus-visible,
+.dia-fab:hover,
+.dia-fab:focus-visible {
+   transform: scale(1.06);
+}
+
+.grocery-fab:focus-visible,
+.dia-fab:focus-visible {
+   outline: 3px solid rgba(var(--dia-orange-rgb), .45);
+   outline-offset: 3px;
+}
+
+/* Keep the last list item from hiding behind the floating button */
+.grocery-list#grocery-list {
+   padding-bottom: 4.5rem;
+}
+
+/* Add-item form: orange focus ring to match the app */
+#grocery-add-form .form-control:focus,
+.dia-form .form-control:focus {
+   border-color: var(--dia-orange);
+   box-shadow: 0 0 0 .25rem rgba(var(--dia-orange-rgb), .25);
+}
+
+/* Brief highlight on a just-added item */
+.grocery-item.just-added {
+   background-color: var(--dia-orange-tint);
+   transition: background-color .6s ease;
+}
+
+/* Only flag problems in the add-item form; no green "valid" ticks on optional fields */
+#grocery-add-form.was-validated .form-control:valid,
+.dia-form.was-validated .form-control:valid {
+   border-color: var(--bs-border-color);
+   background-image: none;
+   padding-right: .75rem;
+}
+
+/* Delete (trash) button on each grocery row */
+.grocery-delete {
+   flex-shrink: 0;
+   margin-left: .5rem;
+   margin-right: -.5rem;
+   padding: .5rem .6rem;
+   color: #ADB5BD;
+   border: 0;
+   font-size: 1rem;
+}
+
+.grocery-delete:hover,
+.grocery-delete:focus-visible {
+   color: #DC3545;
+   background-color: #F8D7DA;
+}
+
+/* "Item deleted · Undo" message, just above the footer, left of the + button */
+.grocery-toast-wrap,
+.dia-toast-wrap {
+   position: fixed;
+   left: 1rem;
+   right: 6rem;
+   bottom: calc(var(--footer-h, 7rem) + 1.4rem);
+   z-index: 1045;
+   pointer-events: none;
+}
+
+#grocery-toast,
+.dia-toast {
+   pointer-events: auto;
+   width: auto;
+   max-width: 360px;
+   background-color: #212529;
+   color: #fff;
+   font-weight: 600;
+}
+
+.grocery-undo,
+.dia-undo {
+   color: var(--dia-orange);
+   font-weight: 800;
+   text-transform: uppercase;
+   border: 0;
+}
+
+.grocery-undo:hover,
+.grocery-undo:focus-visible,
+.dia-undo:hover,
+.dia-undo:focus-visible {
+   color: #fff;
+}
+
+/* Restaurants (built in js/main.js from data/restaurants.json) */
+.restaurant-list {
+   max-width: 960px;
+}
+
+#restaurant-list {
+   padding-bottom: 4.5rem;   /* room for the + button */
+}
+
+@media (min-width: 768px) {
+   .restaurant-list {
+      margin-left: auto;
+      margin-right: auto;
+   }
+}
+
+/* Wide, short cards: name, food, phone, then price + actions */
+.restaurant-card {
+   border: 0;
+   box-shadow: 0 1px 3px rgba(0, 0, 0, .08);
+   transition: background-color .6s ease;
+}
+
+.restaurant-card .card-body {
+   padding: 1rem 1.25rem .75rem;
+}
+
+.restaurant-name {
+   font-size: 1.25rem;
+   font-weight: 600;   /* semibold */
+   margin-bottom: .25rem;
+}
+
+.restaurant-name a {
+   color: var(--dia-orange);   /* orange link to the restaurant's website */
+   text-decoration: none;
+}
+
+.restaurant-name a:hover,
+.restaurant-name a:focus-visible {
+   text-decoration: underline;
+}
+
+.restaurant-ext {
+   font-size: .7rem;
+   vertical-align: .2em;
+   opacity: .6;
+}
+
+.restaurant-desc {
+   color: var(--bs-secondary-color);
+   margin-bottom: .5rem;
+}
+
+.restaurant-phone {
+   display: inline-block;
+   font-weight: 700;
+   color: var(--dia-orange);   /* orange: it's a link (tap to call) */
+   text-decoration: none;
+   padding: .2rem 0;
+}
+
+.restaurant-phone:hover,
+.restaurant-phone:focus-visible {
+   text-decoration: underline;
+}
+
+.restaurant-footer {
+   background-color: transparent;
+   border-top: 1px solid var(--bs-border-color-translucent);
+   padding: .35rem .75rem .35rem 1rem;
+}
+
+.restaurant-card.just-added {
+   background-color: var(--dia-orange-tint);
+}
+
+/* Price: $ to $$$ — black when set, light gray when not; tap to change */
+.price-rating {
+   display: flex;
+   gap: .05rem;
+}
+
+.price-btn {
+   background: none;
+   border: 0;
+   padding: .3rem .35rem;
+   line-height: 1;
+   font-size: 1.3rem;
+   color: #CED4DA;
+   cursor: pointer;
+}
+
+.price-btn.is-on {
+   color: #000;   /* the price level: black */
+}
+
+.price-btn:hover {
+   transform: scale(1.12);
+}
+
+.price-btn:focus-visible {
+   outline: 2px solid rgba(var(--dia-orange-rgb), .5);
+   border-radius: .25rem;
+}
+
+.price-rating-lg .price-btn {
+   font-size: 1.7rem;
+}
+
+/* Edit and delete on the right of each card */
+.restaurant-actions .btn {
+   color: #ADB5BD;
+   border: 0;
+   padding: .5rem .65rem;
+   font-size: 1.05rem;
+}
+
+.restaurant-delete:hover,
+.restaurant-delete:focus-visible {
+   color: #DC3545;
+   background-color: #F8D7DA;
+}
+
+.restaurant-edit:hover,
+.restaurant-edit:focus-visible {
+   color: var(--dia-orange);
+   background-color: var(--dia-orange-tint);
+}
+
+/* Home page only: random food photo (set in js/main.js) under a 50% black overlay */
+body.home {
+   background-color: #000;
+}
+
+body.home::before {
+   content: "";
+   position: fixed;
+   inset: 0;
+   z-index: -1;
+   background-image: linear-gradient(rgba(0, 0, 0, .5), rgba(0, 0, 0, .5)), var(--home-bg, none);
+   background-size: cover;
+   background-position: center;
+}
+
+/* Home buttons: no orange border (white on the photo backdrop) */
+.home-actions .btn-outline-dia {
+   --bs-btn-border-color: transparent;
+   --bs-btn-hover-border-color: transparent;
+   --bs-btn-active-border-color: transparent;
+}
+
+/* Dishes on the meal pages (built in js/main.js from data/meals/*.json) */
+.dish-list {
+   max-width: 720px;
+   padding-bottom: 4.5rem;   /* room for the + button */
+}
+
+@media (min-width: 768px) {
+   .dish-list {
+      margin-left: auto;
+      margin-right: auto;
+   }
+}
+
+.dish-card {
+   border: 0;
+   box-shadow: 0 1px 3px rgba(0, 0, 0, .08);
+   margin-bottom: .75rem;
+   transition: background-color .6s ease;
+}
+
+.dish-card .card-body {
+   padding: .9rem .5rem .6rem 1.1rem;
+   gap: .5rem;
+}
+
+.dish-card.just-added {
+   background-color: var(--dia-orange-tint);
+}
+
+.dish-name {
+   font-size: 1.15rem;
+   font-weight: 800;
+   margin-bottom: .2rem;
+}
+
+.dish-desc {
+   color: var(--bs-secondary-color);
+   margin-bottom: .25rem;
+}
+
+/* "Recipe ▾" drop-down button */
+.dish-toggle {
+   padding: .25rem 0;
+   border: 0;
+   font-size: .9rem;
+   font-weight: 700;
+   color: var(--dia-orange);
+}
+
+.dish-toggle:hover,
+.dish-toggle:focus-visible {
+   color: var(--dia-orange);
+   text-decoration: underline;
+}
+
+.dish-chevron {
+   font-size: .75rem;
+   margin-left: .2rem;
+   transition: transform .2s ease;
+}
+
+.dish-toggle:not(.collapsed) .dish-chevron {
+   transform: rotate(180deg);
+}
+
+.dish-recipe {
+   white-space: pre-line;   /* keep the recipe's line breaks */
+   border-top: 1px solid var(--bs-border-color-translucent);
+   padding: .85rem 1.1rem 1rem;
+   font-size: .95rem;
+   line-height: 1.55;
+}
+
+/* Edit, delete and the drag grip on the right */
+.dish-actions .btn {
+   color: #ADB5BD;
+   border: 0;
+   padding: .45rem .55rem;
+   font-size: 1rem;
+}
+
+.dish-edit:hover,
+.dish-edit:focus-visible {
+   color: var(--dia-orange);
+   background-color: var(--dia-orange-tint);
+}
+
+.dish-delete:hover,
+.dish-delete:focus-visible {
+   color: #DC3545;
+   background-color: #F8D7DA;
+}
+
+.dish-handle {
+   color: #ADB5BD;
+   font-size: 1.15rem;
+   padding: .45rem .6rem;
+   cursor: grab;
+   touch-action: none;   /* a finger on the grip drags the card instead of scrolling */
+}
+
+.dish-handle:hover {
+   color: #6C757D;
+}
+
+/* While dragging */
+.dish-card.ui-sortable-helper {
+   box-shadow: 0 8px 20px rgba(0, 0, 0, .2);
+   cursor: grabbing;
+}
+
+.dish-placeholder {
+   border: 2px dashed #ADB5BD;
+   border-radius: var(--bs-card-border-radius);
+   background-color: rgba(0, 0, 0, .03);
+   margin-bottom: .75rem;
+   visibility: visible !important;
+}
+
+/* "Reset" buttons (Shopping list, Restaurants filters): gray until there's something to reset, then solid orange */
+.grocery-reset,
+.dia-reset {
+   --bs-btn-color: #fff;
+   --bs-btn-bg: var(--dia-orange);
+   --bs-btn-border-color: var(--dia-orange);
+   --bs-btn-hover-color: #fff;
+   --bs-btn-hover-bg: #C4620F;
+   --bs-btn-hover-border-color: #C4620F;
+   --bs-btn-active-color: #fff;
+   --bs-btn-active-bg: #AE570D;
+   --bs-btn-active-border-color: #AE570D;
+   --bs-btn-focus-shadow-rgb: var(--dia-orange-rgb);
+   --bs-btn-disabled-color: #6C757D;          /* grayed out (Bootstrap secondary) */
+   --bs-btn-disabled-bg: #E9ECEF;
+   --bs-btn-disabled-border-color: #DEE2E6;
+   --bs-btn-disabled-opacity: 1;
+   font-weight: 700;
+   border-width: 2px;
+}
+
+/* Restaurants: food-type label (top right of each card) and filter */
+.restaurant-cuisine {
+   flex-shrink: 0;
+   margin-top: .2rem;
+   padding: .25rem .65rem;
+   border-radius: 50rem;
+   background-color: #E9ECEF;   /* gray: a label, not a link */
+   color: #495057;
+   font-size: .75rem;
+   font-weight: 700;
+   text-transform: uppercase;
+   letter-spacing: .04em;
+   white-space: nowrap;
+}
+
+/* Food type keeps its natural width; Price takes the rest of the row */
+.restaurant-filter-type {
+   flex: 0 0 auto;
+}
+
+.restaurant-filter-price {
+   flex: 1 1 0;
+   min-width: 0;
+}
+
+.restaurant-filters .form-select:focus {
+   border-color: var(--dia-orange);
+}

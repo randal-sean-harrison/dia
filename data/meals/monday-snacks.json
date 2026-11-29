@@ -1,0 +1,14 @@
+[
+   {
+      "id": "greek-yogurt-and-honey",
+      "name": "Greek yogurt and honey",
+      "description": "Plain Greek yogurt with honey and a few walnuts.",
+      "recipe": "1. Spoon 3/4 cup plain Greek yogurt into a bowl.\n2. Drizzle with 1 tsp honey.\n3. Top with a few chopped walnuts."
+   },
+   {
+      "id": "apple-and-peanut-butter",
+      "name": "Apple and peanut butter",
+      "description": "Sliced apple with a spoonful of peanut butter for dipping.",
+      "recipe": "1. Core and slice 1 apple.\n2. Serve with 1 tbsp peanut butter."
+   }
+]
