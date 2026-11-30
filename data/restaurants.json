@@ -9,30 +9,12 @@
       "price": 2
    },
    {
-      "id": "zing-japanese-fusion",
-      "name": "Zing Japanese Fusion",
+      "id": "cre-asian",
+      "name": "Cre-Asian",
       "cuisine": "Asian",
-      "url": "https://www.zingmishawaka.com/",
-      "phone": "(574) 259-8888",
-      "description": "Sushi, hibachi and Japanese fusion in downtown Mishawaka.",
-      "price": 2
-   },
-   {
-      "id": "frankys-tacos",
-      "name": "Franky's Tacos",
-      "cuisine": "Latino",
-      "url": "https://southbendmexicanrestaurant.com/",
-      "phone": "(574) 330-3502",
-      "description": "Street tacos, flautas and tres leches in River Park.",
-      "price": 1
-   },
-   {
-      "id": "yellow-cat-cafe",
-      "name": "Yellow Cat Cafe",
-      "cuisine": "Breakfast",
-      "url": "https://yellowcatcafe.com/",
-      "phone": "(574) 233-2233",
-      "description": "Diner breakfasts, smoked pork chops and homemade pie.",
+      "url": "http://www.creasiansouthbend.com/",
+      "phone": "(574) 247-3000",
+      "description": "Vietnamese and Chinese: pho, spring rolls and stir-fries.",
       "price": 1
    },
    {
@@ -45,12 +27,12 @@
       "price": 2
    },
    {
-      "id": "original-pancake-house",
-      "name": "The Original Pancake House",
-      "cuisine": "Breakfast",
-      "url": "https://www.originalpancakehouse.com/locations.html",
-      "phone": "(574) 232-3220",
-      "description": "The famous apple pancake, crepes and omelets.",
+      "id": "frankys-tacos",
+      "name": "Franky's Tacos",
+      "cuisine": "Latino",
+      "url": "https://southbendmexicanrestaurant.com/",
+      "phone": "(574) 330-3502",
+      "description": "Street tacos, flautas and tres leches in River Park.",
       "price": 1
    },
    {
@@ -63,28 +45,12 @@
       "price": 1
    },
    {
-      "id": "osteria-amici",
-      "name": "Osteria Amici",
-      "cuisine": "Italian",
-      "url": "https://www.opentable.com/r/osteria-amici-south-bend",
-      "description": "Italian pasta, pizza and small plates on Eddy Street.",
-      "price": 2
-   },
-   {
       "id": "international-fresh-market",
       "name": "International Fresh Market",
       "cuisine": "Mediterranean",
       "url": "https://www.instagram.com/freshmarketsouthbend/",
       "description": "Mediterranean groceries, spices and a halal butcher.",
       "price": 1
-   },
-   {
-      "id": "port-of-peri-peri",
-      "name": "The Port of Peri Peri",
-      "cuisine": "Mediterranean",
-      "url": "https://myperiperi.com/pppgranger",
-      "description": "Flame-grilled halal peri peri chicken, bowls and wraps.",
-      "price": 2
    },
    {
       "id": "jinya-ramen-bar",
@@ -96,12 +62,46 @@
       "price": 2
    },
    {
-      "id": "cre-asian",
-      "name": "Cre-Asian",
-      "cuisine": "Asian",
-      "url": "http://www.creasiansouthbend.com/",
-      "phone": "(574) 247-3000",
-      "description": "Vietnamese and Chinese: pho, spring rolls and stir-fries.",
+      "id": "original-pancake-house",
+      "name": "The Original Pancake House",
+      "cuisine": "Breakfast",
+      "url": "https://www.originalpancakehouse.com/locations.html",
+      "phone": "(574) 232-3220",
+      "description": "The famous apple pancake, crepes and omelets.",
       "price": 1
+   },
+   {
+      "id": "osteria-amici",
+      "name": "Osteria Amici",
+      "cuisine": "Italian",
+      "url": "https://www.opentable.com/r/osteria-amici-south-bend",
+      "description": "Italian pasta, pizza and small plates on Eddy Street.",
+      "price": 2
+   },
+   {
+      "id": "port-of-peri-peri",
+      "name": "The Port of Peri Peri",
+      "cuisine": "Mediterranean",
+      "url": "https://myperiperi.com/pppgranger",
+      "description": "Flame-grilled halal peri peri chicken, bowls and wraps.",
+      "price": 3
+   },
+   {
+      "id": "yellow-cat-cafe",
+      "name": "Yellow Cat Cafe",
+      "cuisine": "Breakfast",
+      "url": "https://yellowcatcafe.com/",
+      "phone": "(574) 233-2233",
+      "description": "Diner breakfasts, smoked pork chops and homemade pie.",
+      "price": 1
+   },
+   {
+      "id": "zing-japanese-fusion",
+      "name": "Zing Japanese Fusion",
+      "cuisine": "Asian",
+      "url": "https://www.zingmishawaka.com/",
+      "phone": "(574) 259-8888",
+      "description": "Sushi, hibachi and Japanese fusion in downtown Mishawaka.",
+      "price": 2
    }
 ]

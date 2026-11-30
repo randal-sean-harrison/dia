@@ -704,20 +704,27 @@ Dia.telHref = function (phone) {
    return 'tel:' + phone.replace(/(?!^\+)[^\d]/g, '');
 };
 
-// Price: three dollar-sign buttons, black up to the price level, light gray after
+// Price: three dollar signs, black up to the price level, light gray after
 Dia.fillPrice = function ($price, price) {
    $price.attr('data-price', price).find('.price-btn').each(function (i) {
       var on = i < price;
-      $(this).attr('aria-pressed', on).toggleClass('is-on', on);
+      $(this).toggleClass('is-on', on);
+      if ($(this).is('button')) { $(this).attr('aria-pressed', on); }
    });
 };
 
-Dia.buildPrice = function ($price, price, name) {
+// In the form they're buttons; on a card (readOnly) they only show the price,
+// which is changed with the pencil
+Dia.buildPrice = function ($price, price, name, readOnly) {
    $price.empty();
    for (var n = 1; n <= 3; n++) {
-      $('<button type="button" class="price-btn"><i class="fa-solid fa-dollar-sign" aria-hidden="true"></i></button>')
-         .attr({ 'data-value': n, 'aria-label': 'Price ' + (name ? 'for ' + name + ': ' : '') + new Array(n + 1).join('$') })
-         .appendTo($price);
+      if (readOnly) {
+         $('<span class="price-btn" aria-hidden="true"><i class="fa-solid fa-dollar-sign"></i></span>').appendTo($price);
+      } else {
+         $('<button type="button" class="price-btn"><i class="fa-solid fa-dollar-sign" aria-hidden="true"></i></button>')
+            .attr({ 'data-value': n, 'aria-label': 'Price ' + (name ? 'for ' + name + ': ' : '') + new Array(n + 1).join('$') })
+            .appendTo($price);
+      }
    }
    Dia.fillPrice($price, price);
 };
@@ -747,7 +754,15 @@ Dia.buildRestaurantList = function ($list) {
 // e.g. with "$$" chosen, "Italian (1)" means one $$ Italian place.
 Dia.priceLabels = { 1: '$', 2: '$$', 3: '$$$' };
 
-Dia.matchesCuisine = function (r, cuisine) { return !cuisine || r.cuisine === cuisine; };
+// Favorites: the starred restaurants (ids), saved on this device only
+Dia.favoritesFilter = '__favorites';
+Dia.restaurantFavorites = function () { return Dia.store.get('restaurantFavorites', []); };
+Dia.isFavorite = function (r) { return Dia.restaurantFavorites().indexOf(r.id) !== -1; };
+
+Dia.matchesCuisine = function (r, cuisine) {
+   if (cuisine === Dia.favoritesFilter) { return Dia.isFavorite(r); }
+   return !cuisine || r.cuisine === cuisine;
+};
 Dia.matchesPrice = function (r, price) { return !price || r.price === price; };
 
 Dia.buildRestaurantFilters = function (all) {
@@ -762,7 +777,7 @@ Dia.buildRestaurantFilters = function (all) {
       }
    });
    types.sort(function (a, b) { return a.localeCompare(b); });
-   if (types.indexOf(cuisine) === -1) {
+   if (cuisine !== Dia.favoritesFilter && types.indexOf(cuisine) === -1) {
       cuisine = '';   // that type is no longer on the list
    }
 
@@ -771,7 +786,11 @@ Dia.buildRestaurantFilters = function (all) {
    var count = function (list, test) { return $.grep(list, test).length; };
 
    var $type = $('#restaurant-filter').empty()
-      .append($('<option value=""></option>').text('All food types'));
+      .append($('<option value=""></option>').text('All food types'))
+      .append('<hr>')
+      .append($('<option></option>').val(Dia.favoritesFilter)
+         .text('Favorites (' + count(atPrice, Dia.isFavorite) + ')'))
+      .append('<hr>');
    $.each(types, function (i, type) {
       var n = count(atPrice, function (r) { return r.cuisine === type; });
       $('<option></option>').val(type).text(type + ' (' + n + ')').appendTo($type);
@@ -789,6 +808,16 @@ Dia.buildRestaurantFilters = function (all) {
    $('#restaurant-reset').prop('disabled', !cuisine && !price);
    return { cuisine: cuisine, price: price };
 };
+
+// Star / unstar a restaurant
+$(document).on('click', '.restaurant-fav', function () {
+   var id = $(this).data('id');
+   var favs = Dia.restaurantFavorites();
+   var i = favs.indexOf(id);
+   if (i === -1) { favs.push(id); } else { favs.splice(i, 1); }
+   Dia.store.set('restaurantFavorites', favs);
+   Dia.renderRestaurants($('#restaurant-list'));
+});
 
 $(document).on('click', '#restaurant-reset', function () {
    Dia.store.set('restaurantFilter', '');
@@ -829,14 +858,11 @@ Dia.renderRestaurants = function ($list) {
    $.each(items, function (i, r) {
       var $body = $('<div class="card-body"></div>');
 
-      // Top row: name on the left, food-type label on the right
+      // Top row: the name, and the favorite star in the top right
       var $top = $('<div class="d-flex justify-content-between align-items-start gap-2"></div>').appendTo($body);
 
       // Name: orange link to the website (plain text if there's no website)
       var $name = $('<h3 class="restaurant-name"></h3>').appendTo($top);
-      if (r.cuisine) {
-         $('<span class="restaurant-cuisine"></span>').text(r.cuisine).appendTo($top);
-      }
       if (r.url) {
          $('<a target="_blank" rel="noopener"></a>').attr('href', r.url).text(r.name)
             .append(' <i class="fa-solid fa-arrow-up-right-from-square restaurant-ext" aria-hidden="true"></i>')
@@ -844,6 +870,14 @@ Dia.renderRestaurants = function ($list) {
       } else {
          $name.text(r.name);
       }
+
+      var fav = Dia.isFavorite(r);
+      $('<button type="button" class="btn restaurant-fav"></button>')
+         .toggleClass('is-on', fav)
+         .attr({ 'data-id': r.id, 'aria-pressed': fav ? 'true' : 'false',
+                 'aria-label': 'Favorite ' + r.name, title: fav ? 'Remove from favorites' : 'Add to favorites' })
+         .append($('<i aria-hidden="true"></i>').addClass(fav ? 'fa-solid fa-star' : 'fa-regular fa-star'))
+         .appendTo($top);
 
       $('<p class="restaurant-desc"></p>').text(r.description).appendTo($body);
 
@@ -854,10 +888,10 @@ Dia.renderRestaurants = function ($list) {
             .appendTo($body);
       }
 
-      // Bottom row: price ($ to $$$) on the left, edit + delete on the right
-      var $price = $('<div class="price-rating" role="group"></div>')
-         .attr({ 'data-id': r.id, 'aria-label': 'Price for ' + r.name });
-      Dia.buildPrice($price, r.price, r.name);
+      // Bottom row, evenly spaced: price ($ to $$$), food-type label, edit + delete
+      var $price = $('<div class="price-rating price-rating-static" role="img"></div>')
+         .attr({ 'data-id': r.id, 'aria-label': 'Price: ' + (r.price ? new Array(r.price + 1).join('$') : 'not set') });
+      Dia.buildPrice($price, r.price, r.name, true);
 
       var $actions = $('<div class="restaurant-actions d-flex"></div>')
          .append($('<button type="button" class="btn restaurant-edit"><i class="fa-solid fa-pencil" aria-hidden="true"></i></button>')
@@ -866,23 +900,17 @@ Dia.renderRestaurants = function ($list) {
             .attr({ 'data-id': r.id, 'aria-label': 'Delete ' + r.name, title: 'Delete' }));
 
       var $footer = $('<div class="card-footer restaurant-footer d-flex justify-content-between align-items-center"></div>')
-         .append($price).append($actions);
+         .append($price);
+      if (r.cuisine) {
+         $('<span class="restaurant-cuisine"></span>').text(r.cuisine).appendTo($footer);
+      }
+      $footer.append($actions);
 
       $('<div class="col"></div>')
          .append($('<div class="card restaurant-card h-100"></div>').attr('id', 'restaurant-' + r.id).append($body).append($footer))
          .appendTo($row);
    });
 };
-
-// $ taps on a card save right away
-$(document).on('click', '#restaurant-list .price-btn', function () {
-   var $btn = $(this);
-   var $price = $btn.closest('.price-rating');
-   var price = Dia.priceValue($btn);
-   Dia.setRestaurantPrice($price.data('id'), price);
-   Dia.fillPrice($price, price);
-   Dia.updateRestaurantExport();
-});
 
 // $ taps in the form just change the form
 $(document).on('click', '#restaurant-price-input .price-btn', function () {
@@ -916,7 +944,7 @@ Dia.openRestaurantForm = function (r) {
    $('#restaurant-phone').val(r && r.phone ? r.phone : '');
    Dia.buildPrice($('#restaurant-price-input'), r ? r.price : 0);
 
-   $('#restaurant-modal-title').text(r ? 'Edit restaurant' : 'Add a restaurant');
+   $('#restaurant-modal-title').text(r ? 'Edit Restaurant' : 'Add a Restaurant');
    $('#restaurant-save').text(r ? 'Save changes' : 'Add restaurant');
 
    bootstrap.Modal.getOrCreateInstance(document.getElementById('restaurant-modal')).show();

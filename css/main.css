@@ -566,7 +566,8 @@ body {
 .restaurant-footer {
    background-color: transparent;
    border-top: 1px solid var(--bs-border-color-translucent);
-   padding: .35rem .75rem .35rem 1rem;
+   margin: 0 .75rem 0 1rem;   /* the line above stops short of the card edges */
+   padding: .35rem 0;
 }
 
 .restaurant-card.just-added {
@@ -602,8 +603,38 @@ body {
    border-radius: .25rem;
 }
 
+/* On a card the price only shows; it's changed with the pencil */
+.price-rating-static .price-btn {
+   display: inline-block;
+   cursor: default;
+}
+
+.price-rating-static .price-btn:hover {
+   transform: none;
+}
+
 .price-rating-lg .price-btn {
    font-size: 1.7rem;
+}
+
+/* Favorite star, top right of each card: orange outline, solid when starred */
+.restaurant-fav {
+   flex-shrink: 0;
+   padding: .1rem .25rem;
+   margin: -.1rem -.35rem 0 0;
+   border: 0;
+   font-size: 1.25rem;
+   line-height: 1;
+   color: var(--dia-orange);
+}
+
+.restaurant-fav:hover,
+.restaurant-fav:focus-visible {
+   color: #C4620F;
+}
+
+.restaurant-fav:active {
+   color: #AE570D;
 }
 
 /* Edit and delete on the right of each card */
@@ -788,10 +819,9 @@ body.home::before {
    border-width: 2px;
 }
 
-/* Restaurants: food-type label (top right of each card) and filter */
+/* Restaurants: food-type label (bottom row of each card, between price and edit/delete) and filter */
 .restaurant-cuisine {
    flex-shrink: 0;
-   margin-top: .2rem;
    padding: .25rem .65rem;
    border-radius: 50rem;
    background-color: #E9ECEF;   /* gray: a label, not a link */
