@@ -45,6 +45,29 @@ rel="stylesheet">
 
    <!-- Day accordion (built in js/main.js) -->
    <div class="accordion" id="days-accordion"></div>
+
+   <!-- Opens the "Set my splits" dialog below -->
+   <p class="text-center mt-3 mb-4">
+      <button type="button" class="btn splits-link" data-bs-toggle="modal" data-bs-target="#splits-modal">Set my splits</button>
+   </p>
+</div>
+
+<!-- Set my splits: pick barbell, runner or bed for each day; saved on this device (dia.daySplits) -->
+<div class="modal fade" id="splits-modal" tabindex="-1" aria-labelledby="splits-title" aria-hidden="true">
+   <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+         <div class="modal-header">
+            <h2 class="modal-title fs-5 fw-bold" id="splits-title">Set My Splits</h2>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+         </div>
+         <div class="modal-body">
+            <ul class="list-unstyled mb-0" id="splits-list"></ul>
+         </div>
+         <div class="modal-footer">
+            <button type="button" class="btn btn-dia" id="splits-save">Save My Splits</button>
+         </div>
+      </div>
+   </div>
 </div>
 
 <!-- jquery (optional in BS v5.x) -->

@@ -8,9 +8,9 @@ var Dia = Dia || {};
 // Day list: order, label, and the Font Awesome icon shown left of the day name.
 Dia.days = [
    { key: 'monday',    label: 'Monday',    icon: 'fa-dumbbell',       iconLabel: 'Arm day' },
-   { key: 'tuesday',   label: 'Tuesday',   icon: 'fa-person-running', iconLabel: 'Leg day' },
-   { key: 'wednesday', label: 'Wednesday', icon: 'fa-dumbbell',       iconLabel: 'Arm day' },
-   { key: 'thursday',  label: 'Thursday',  icon: 'fa-person-running', iconLabel: 'Leg day' },
+   { key: 'tuesday',   label: 'Tuesday',   icon: 'fa-dumbbell',       iconLabel: 'Leg day' },
+   { key: 'wednesday', label: 'Wednesday', icon: 'fa-bed',            iconLabel: 'Rest day' },
+   { key: 'thursday',  label: 'Thursday',  icon: 'fa-dumbbell',       iconLabel: 'Leg day' },
    { key: 'friday',    label: 'Friday',    icon: 'fa-dumbbell',       iconLabel: 'Arm day' },
    { key: 'saturday',  label: 'Saturday',  icon: 'fa-bed',            iconLabel: 'Rest day' },
    { key: 'sunday',    label: 'Sunday',    icon: 'fa-bed',            iconLabel: 'Rest day' }
@@ -52,14 +52,33 @@ Dia.todayKey = function () {
 /* ---------- Menus page ---------- */
 
 // <i> element for a day's Font Awesome icon
+// Splits: each day is a weights, cardio or rest day. The icons above are the defaults;
+// "Set my splits" saves your own choices in dia.daySplits, e.g. { monday: 'weights', … }
+Dia.splitTypes = [
+   { key: 'weights', icon: 'fa-dumbbell',       label: 'Weights day' },
+   { key: 'cardio',  icon: 'fa-person-running', label: 'Cardio day' },
+   { key: 'rest',    icon: 'fa-bed',            label: 'Rest day' }
+];
+
+Dia.daySplit = function (day) {
+   var saved = Dia.store.get('daySplits', {})[day.key];
+   var split = null;
+   $.each(Dia.splitTypes, function (i, t) {
+      if (saved ? t.key === saved : t.icon === day.icon) { split = t; }
+   });
+   return split || { icon: day.icon, label: day.iconLabel };
+};
+
 Dia.dayIcon = function (day) {
+   var split = Dia.daySplit(day);
    return $('<i class="fa-solid"></i>')
-      .addClass(day.icon)
-      .attr({ role: 'img', 'aria-label': day.iconLabel, title: day.iconLabel });
+      .addClass(split.icon)
+      .attr({ role: 'img', 'aria-label': split.label, title: split.label });
 };
 
 Dia.buildDaysAccordion = function ($accordion) {
    var today = Dia.todayKey();
+   $accordion.empty();
 
    $.each(Dia.days, function (i, day) {
       var isOpen = day.key === today;
@@ -95,6 +114,45 @@ Dia.buildDaysAccordion = function ($accordion) {
       $accordion.append($item);
    });
 };
+
+// "Set my splits" dialog: Monday–Sunday, each with barbell / runner / bed to pick from
+Dia.buildSplitsForm = function () {
+   var $rows = $('#splits-list').empty();
+   $.each(Dia.days, function (i, day) {
+      var current = Dia.daySplit(day).key;
+      var $group = $('<div class="btn-group split-choices" role="radiogroup"></div>')
+         .attr('aria-label', day.label);
+      $.each(Dia.splitTypes, function (j, t) {
+         var id = 'split-' + day.key + '-' + t.key;
+         $('<input type="radio" class="btn-check" autocomplete="off">')
+            .attr({ id: id, name: 'split-' + day.key, value: t.key })
+            .prop('checked', t.key === current)
+            .appendTo($group);
+         $('<label class="btn split-choice"></label>')
+            .attr({ for: id, title: t.label })
+            .append($('<i class="fa-solid" aria-hidden="true"></i>').addClass(t.icon))
+            .append($('<span class="visually-hidden"></span>').text(t.label))
+            .appendTo($group);
+      });
+      $('<li class="split-row d-flex align-items-center"></li>')
+         .append($group)
+         .append($('<span class="split-day ms-auto"></span>').text(day.label))
+         .appendTo($rows);
+   });
+};
+
+$(document).on('show.bs.modal', '#splits-modal', Dia.buildSplitsForm);
+
+$(document).on('click', '#splits-save', function () {
+   var splits = {};
+   $.each(Dia.days, function (i, day) {
+      var picked = $('input[name="split-' + day.key + '"]:checked').val();
+      if (picked) { splits[day.key] = picked; }
+   });
+   Dia.store.set('daySplits', splits);
+   Dia.buildDaysAccordion($('#days-accordion'));
+   bootstrap.Modal.getOrCreateInstance(document.getElementById('splits-modal')).hide();
+});
 
 /* ---------- Day-meal pages (monday-breakfast.html … sunday-snacks.html) ---------- */
 
@@ -492,10 +550,10 @@ Dia.setRestaurantPrice = function (id, price) {
 // email, ready to paste over data/restaurants.json in the repo, and resets the count to 0.
 // Once the new file is published, the saved changes match it and are cleared here automatically.
 Dia.exportEmail = 'rharriso@nd.edu';
-Dia.restaurantFields = ['id', 'name', 'cuisine', 'url', 'phone', 'description', 'price'];
+Dia.restaurantFields = ['id', 'name', 'cuisine', 'url', 'phone', 'description', 'orders', 'price'];
 
 Dia.sameRestaurant = function (a, b) {
-   return $.grep(['name', 'cuisine', 'url', 'phone', 'description'], function (k) {
+   return $.grep(['name', 'cuisine', 'url', 'phone', 'description', 'orders'], function (k) {
       return (a[k] || '') !== (b[k] || '');
    }).length === 0;
 };
@@ -888,6 +946,18 @@ Dia.renderRestaurants = function ($list) {
             .appendTo($body);
       }
 
+      // "Usual order ▾": what we normally get here, opens below (like a dish's Recipe)
+      var ordersId = 'restaurant-orders-' + r.id;
+      $('<div class="restaurant-orders"></div>')
+         .append($('<button type="button" class="btn dish-toggle collapsed" data-bs-toggle="collapse" aria-expanded="false"></button>')
+            .attr({ 'data-bs-target': '#' + ordersId, 'aria-controls': ordersId })
+            .append('Usual order <i class="fa-solid fa-chevron-down dish-chevron" aria-hidden="true"></i>'))
+         .append($('<div class="collapse"></div>').attr('id', ordersId)
+            .append($('<div class="restaurant-orders-text"></div>')
+               .text(r.orders || 'Nothing yet. Tap the pencil to add what you usually order.')
+               .toggleClass('text-body-secondary fst-italic', !r.orders)))
+         .appendTo($body);
+
       // Bottom row, evenly spaced: price ($ to $$$), food-type label, edit + delete
       var $price = $('<div class="price-rating price-rating-static" role="img"></div>')
          .attr({ 'data-id': r.id, 'aria-label': 'Price: ' + (r.price ? new Array(r.price + 1).join('$') : 'not set') });
@@ -942,6 +1012,7 @@ Dia.openRestaurantForm = function (r) {
    $('#restaurant-cuisine').val(r && r.cuisine ? r.cuisine : '');
    $('#restaurant-url').val(r && r.url ? r.url : '');
    $('#restaurant-phone').val(r && r.phone ? r.phone : '');
+   $('#restaurant-orders').val(r && r.orders ? r.orders : '');
    Dia.buildPrice($('#restaurant-price-input'), r ? r.price : 0);
 
    $('#restaurant-modal-title').text(r ? 'Edit Restaurant' : 'Add a Restaurant');
@@ -988,6 +1059,10 @@ $(document).on('submit', '#restaurant-form', function (e) {
    var phone = $.trim($('#restaurant-phone').val());
    if (phone) {
       item.phone = phone;
+   }
+   var orders = $.trim($('#restaurant-orders').val());
+   if (orders) {
+      item.orders = orders;
    }
    var price = parseInt($('#restaurant-price-input').attr('data-price'), 10) || 0;
 

@@ -39,6 +39,10 @@
             "maxLength": 80,
             "description": "Very short summary of the food (e.g. \"Ramen, pho and dumplings.\")."
          },
+         "orders": {
+            "type": "string",
+            "description": "What we usually order here, as plain text (one per line). Line breaks are kept. Shown under \"Usual order\" on the card."
+         },
          "price": {
             "type": "integer",
             "minimum": 0,

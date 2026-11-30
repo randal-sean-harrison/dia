@@ -1,0 +1,761 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chat · Día</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="icon" href="img/favicon.ico" sizes="48x48">
+<style>
+   :root {
+      --dia-orange: #DD7119;
+      --bg: #F0F3F6;
+      --line: #CED4DA;
+      --text: #212529;
+      --muted: #6C757D;
+   }
+   * { box-sizing: border-box; }
+   body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Figtree', system-ui, sans-serif;
+      line-height: 1.5;
+   }
+   header {
+      text-align: center;
+      padding: 2.5rem 1rem 1rem;
+   }
+   h1 {
+      margin: 0;
+      font-size: 2rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: .02em;
+   }
+   header p { margin: .35rem 0 0; color: var(--muted); }
+
+   /* The line down the middle, with the boxes alternating on each side */
+   .timeline {
+      position: relative;
+      list-style: none;
+      max-width: 1100px;
+      margin: 1.5rem auto 3rem;
+      padding: 0 1rem;
+   }
+   .timeline::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      width: 2px;
+      margin-left: -1px;
+      background: var(--line);
+   }
+   .entry {
+      position: relative;
+      width: 50%;
+      margin-bottom: 1.25rem;
+   }
+   .entry.left { padding-right: 2rem; }
+   .entry.right { margin-left: 50%; padding-left: 2rem; }
+   .entry::before {   /* dot on the line */
+      content: "";
+      position: absolute;
+      top: 1.1rem;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--dia-orange);
+      border: 2px solid var(--bg);
+   }
+   .entry.left::before { right: -6px; }
+   .entry.right::before { left: -6px; }
+
+   .box {
+      background: #fff;
+      border: 1px solid #DEE2E6;
+      border-radius: .6rem;   /* slightly rounded */
+      padding: .9rem 1.1rem 1rem;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, .04);
+   }
+   .meta {
+      display: flex;
+      justify-content: space-between;
+      gap: .5rem;
+      font-size: .8rem;
+      color: var(--muted);
+      margin-bottom: .35rem;
+   }
+   .num { font-weight: 700; color: var(--dia-orange); }
+   .box p {
+      margin: 0;
+      white-space: pre-wrap;   /* keep line breaks */
+      overflow-wrap: anywhere;
+   }
+
+   /* Phones: the line moves to the left and every box sits to its right */
+   @media (max-width: 700px) {
+      .timeline::before { left: 1.5rem; }
+      .entry, .entry.left, .entry.right {
+         width: auto;
+         margin-left: 0;
+         padding: 0 0 0 1.75rem;
+      }
+      .entry.left::before, .entry.right::before { left: calc(.5rem - 6px); right: auto; }
+   }
+</style>
+</head>
+<body>
+   <header>
+      <h1>Chat</h1>
+      <p>91 prompts from building Día</p>
+   </header>
+   <ol class="timeline">
+      <li class="entry left">
+         <div class="box">
+            <div class="meta"><span class="num">#1</span><time datetime="2026-11-28T19:50:47.831Z">Nov 28, 2026 · 2:50 PM</time></div>
+            <p>/Applications/MAMP/htdocs/dia
+
+I&#x27;m giving you access to this folder because I&#x27;d like you to help me build a web application. I want to use Bootstrap 5 as the front-end framework. I want a build that is Bootstrap version 5, JavaScript, and jQuery. I do not want a backend. I want everything to be front-end. I want to use local storage for any storage that is needed. And the app is going to be mobile first, but mobile friendly also in that it will also work on a desktop. The app is going to be called Dia, like the Spanish word for day. I&#x27;d like you to think of a graphic for the logo and what might work. You can suggest it in text and I can build it in another application, or you can open ChatGPT directly and use it to create the app logo if that&#x27;s something you&#x27;re allowed to do. The app will be broken out by screens. The first screen will be menus. The first screen will be a home screen that points to menus or shopping. If you click menus, it should go to a screen that has Monday as a accordion that opens on breakfast, lunch, dinner, and snacks, and those point to additional pages. Tuesday is the same thing. Monday should have an icon in the accordion title to the left of the word Monday of an arm flexing or something like that. Tuesday should have a leg icon or a leg flexing. Wednesday, arm. Thursday, leg. Friday, arm. Saturday and Sunday, a sleeping or multiple letter Z icon for both Saturday and Sunday. Let&#x27;s start there. I&#x27;m going to give you a basic template for a Bootstrap v5 page to begin: 
+
+&lt;pasted_content id=&quot;ecf6&quot;&gt;
+&lt;!doctype html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;utf-8&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+&lt;title&gt;This is an Empty Bootstrap Page&lt;/title&gt;
+
+&lt;!-- Google font: Figtree --&gt;
+&lt;link rel=&quot;preconnect&quot; href=&quot;https://fonts.googleapis.com&quot;&gt;
+&lt;link rel=&quot;preconnect&quot; href=&quot;https://fonts.gstatic.com&quot; crossorigin&gt;
+&lt;link href=&quot;https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,300..900;1,300..900&amp;display=swap&quot;
+rel=&quot;stylesheet&quot;&gt;
+
+&lt;!-- Favicon --&gt;
+&lt;link rel=&quot;shortcut icon&quot; type=&quot;image/jpg&quot; href=&quot;&quot;&gt;
+
+&lt;!-- jQuery UI CSS (useful but not required for Boostrap v5.x) --&gt;
+
+&lt;link rel=&quot;stylesheet&quot; href=&quot;https://ajax.googleapis.com/ajax/libs/jqueryui/1.12.1/themes/smoothness/jquery-ui.css&quot;&gt;
+
+&lt;!-- Bootstrap CSS --&gt;
+&lt;link href=&quot;https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css&quot; rel=&quot;stylesheet&quot;
+   integrity=&quot;sha384-9ndCyUaIbzAi2FUVXJi0CjmCapSmO7SnpJef0486qhLnuZ2cdeRhO02iuK6FUUVM&quot; crossorigin=&quot;anonymous&quot;&gt;
+
+&lt;!-- Local CSS --&gt;
+&lt;link href=&quot;css/main.css&quot; rel=&quot;stylesheet&quot;&gt;
+&lt;/head&gt;
+&lt;body&gt;
+
+&lt;!-- Simple Navbar (full) --&gt;
+&lt;nav class=&#x27;navbar navbar-expand-lg text-bg-light&#x27; data-bs-theme=&#x27;light&#x27;&gt;
+   &lt;div class=&#x27;container-fluid&#x27;&gt;&lt;a class=&#x27;navbar-brand fs-3&#x27; href=&#x27;#&#x27;&gt;&lt;img class=&#x27;img-fluid me-2&#x27;
+            src=&#x27;https://unsplash.it/50/50&#x27;&gt;Navbar&lt;/a&gt;&lt;button class=&#x27;navbar-toggler&#x27; type=&#x27;button&#x27;
+         data-bs-toggle=&#x27;collapse&#x27; data-bs-target=&#x27;#navbar-90062659&#x27; aria-controls=&#x27;navbarScroll&#x27; aria-expanded=&#x27;false&#x27;
+         aria-label=&#x27;Toggle navigation&#x27;&gt;&lt;span class=&#x27;navbar-toggler-icon&#x27;&gt;&lt;/span&gt;&lt;/button&gt;
+      &lt;div class=&#x27;collapse navbar-collapse&#x27; id=&#x27;navbar-90062659&#x27;&gt;
+         &lt;ul class=&#x27;navbar-nav ms-auto my-2 my-lg-0 navbar-nav-scroll&#x27;&gt;
+            &lt;li class=&#x27;nav-item&#x27;&gt;&lt;a class=&#x27;nav-link&#x27; href=&#x27;#&#x27;&gt;Link 1&lt;/a&gt;&lt;/li&gt;
+            &lt;li class=&#x27;nav-item&#x27;&gt;&lt;a class=&#x27;nav-link&#x27; href=&#x27;#&#x27;&gt;Link 2&lt;/a&gt;&lt;/li&gt;
+            &lt;li class=&#x27;nav-item&#x27;&gt;&lt;a class=&#x27;nav-link&#x27; href=&#x27;#&#x27;&gt;Link 3&lt;/a&gt;&lt;/li&gt;
+            &lt;li class=&#x27;nav-item dropdown&#x27;&gt;&lt;a class=&#x27;nav-link dropdown-toggle&#x27; href=&#x27;#&#x27; role=&#x27;button&#x27;
+                  data-bs-toggle=&#x27;dropdown&#x27; aria-expanded=&#x27;false&#x27;&gt;Link 1&lt;/a&gt;
+               &lt;ul class=&#x27;dropdown-menu dropdown-menu-end&#x27;&gt;
+                  &lt;li&gt;&lt;a class=&#x27;dropdown-item&#x27; href=&#x27;#&#x27;&gt;Action&lt;/a&gt;&lt;/li&gt;
+                  &lt;li&gt;&lt;a class=&#x27;dropdown-item&#x27; href=&#x27;#&#x27;&gt;Another action&lt;/a&gt;&lt;/li&gt;
+                  &lt;li&gt;
+                     &lt;hr class=&#x27;dropdown-divider&#x27;&gt;
+                  &lt;/li&gt;
+                  &lt;li&gt;&lt;a class=&#x27;dropdown-item&#x27; href=&#x27;#&#x27;&gt;Something else here&lt;/a&gt;&lt;/li&gt;
+               &lt;/ul&gt;
+            &lt;/li&gt;
+         &lt;/ul&gt;
+      &lt;/div&gt;
+   &lt;/div&gt;
+&lt;/nav&gt;
+
+&lt;!-- wrapper div --&gt;
+&lt;div class=&quot;container&quot; id=&quot;wrapper&quot;&gt;
+   &lt;h3 class=&quot;mt-4 mb-2&quot;&gt;Heading One&lt;/h3&gt;
+   &lt;p class=&quot;lead&quot;&gt;This is &#x27;lead&#x27; text&lt;/p&gt;
+   &lt;p&gt;Lorem ipsum, dolor sit amet consectetur adipisicing elit. Ut illum explicabo vero laboriosam
+   corporis quod vel velit porro dolor laborum molestiae maiores, rerum, excepturi, repellat
+   voluptatum amet. Aspernatur deserunt molestiae illum beatae quibusdam vitae et nulla laboriosam,
+   blanditiis odit quis.&lt;/p&gt;
+&lt;/div&gt;
+
+&lt;!-- jquery (optional in BS v5.x) --&gt;
+&lt;script src=&quot;https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.0/jquery.min.js&quot;
+   integrity=&quot;sha512-3gJwYpMe3QewGELv8k/BX9vcqhryRdzRMxVfq6ngyWXwo03GFEzjsUm8Q7RZcHPHksttq7/GFoxjCVUjkjvPdw==&quot;
+   crossorigin=&quot;anonymous&quot; referrerpolicy=&quot;no-referrer&quot;&gt;&lt;/script&gt;
+
+&lt;!-- jquery ui (optional in BS v5.x)--&gt;
+&lt;script src=&quot;https://cdnjs.cloudflare.com/ajax/libs/jqueryui/1.13.2/jquery-ui.min.js&quot;
+   integrity=&quot;sha512-57oZ/vW8ANMjR/KQ6Be9v/+/h6bq9/l3f0Oc7vn6qMqyhvPd1cvKBRWWpzu0QoneImqr2SkmO4MSqU+RpHom3Q==&quot;
+   crossorigin=&quot;anonymous&quot; referrerpolicy=&quot;no-referrer&quot;&gt;&lt;/script&gt;
+
+&lt;!-- boostrap bundle --&gt;
+&lt;script src=&quot;https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js&quot;
+   integrity=&quot;sha384-geWF76RCwLtnZ8qwWowPQNguL3RmwHVBC9FhGdlKrxdiJJigb/j/68SIy3Te4Bkz&quot; crossorigin=&quot;anonymous&quot;&gt;&lt;/script&gt;
+
+&lt;!-- Local JS --&gt;
+&lt;script src=&quot;js/main.js&quot;&gt;&lt;/script&gt;
+
+&lt;/body&gt;
+&lt;/html&gt;
+&lt;/pasted_content id=&quot;ecf6&quot;&gt;</p>
+         </div>
+      </li>
+      <li class="entry right">
+         <div class="box">
+            <div class="meta"><span class="num">#2</span><time datetime="2026-11-28T19:53:44.932Z">Nov 28, 2026 · 2:53 PM</time></div>
+            <p>Put the Dia logo right in the center. Remove the home, menus, and shopping links in the top navigation bar. Make the top navigation background black. And make the Dia and the logo variants of orange.</p>
+         </div>
+      </li>
+      <li class="entry left">
+         <div class="box">
+            <div class="meta"><span class="num">#3</span><time datetime="2026-11-28T19:55:11.292Z">Nov 28, 2026 · 2:55 PM</time></div>
+            <p>Add a footer that&#x27;s also black that says copyright 2026 Randall Sean Harrison, comma PhD. But the year should automatically update and it should be dynamically created with JavaScript.</p>
+         </div>
+      </li>
+      <li class="entry right">
+         <div class="box">
+            <div class="meta"><span class="num">#4</span><time datetime="2026-11-28T19:58:45.351Z">Nov 28, 2026 · 2:58 PM</time></div>
+            <p>Keep Randal</p>
+         </div>
+      </li>
+      <li class="entry left">
+         <div class="box">
+            <div class="meta"><span class="num">#5</span><time datetime="2026-11-28T19:59:00.451Z">Nov 28, 2026 · 2:59 PM</time></div>
+            <p>Change the background to F0, F3, F6.</p>
+         </div>
+      </li>
+      <li class="entry right">
+         <div class="box">
+            <div class="meta"><span class="num">#6</span><time datetime="2026-11-28T20:00:13.104Z">Nov 28, 2026 · 3:00 PM</time></div>
+            <p>Use Font Awesome icons. If you need me to give you the kit for it, I can. But I have the professional subscription to Font Awesome icons. So I&#x27;d like you to use those icons for the menus and for the shopping cart. No solid orange background for menus. Make them white with an orange border. White background with an orange border. Also, remove the logo and the word dia and the tagline for now from the main page. Keep it in the header at top.</p>
+         </div>
+      </li>
+      <li class="entry left">
+         <div class="box">
+            <div class="meta"><span class="num">#7</span><time datetime="2026-11-28T20:01:22.965Z">Nov 28, 2026 · 3:01 PM</time></div>
+            <p>Keep free for now</p>
+         </div>
+      </li>
+      <li class="entry right">
+         <div class="box">
+            <div class="meta"><span class="num">#8</span><time datetime="2026-11-28T20:01:48.030Z">Nov 28, 2026 · 3:01 PM</time></div>
+            <p>More padding on the dia header navigation bar for now. Make the title a little bit bigger. The fonts should all be fig tree everywhere.</p>
+         </div>
+      </li>
+      <li class="entry left">
+         <div class="box">
+            <div class="meta"><span class="num">#9</span><time datetime="2026-11-28T20:05:06.834Z">Nov 28, 2026 · 3:05 PM</time></div>
+            <p>The shopping page should go to another HTML page called shopping.html. It should have the same header and footer and background page color. In this page, we&#x27;re going to put a list of groceries to buy from the grocery store. I need a schema for this, and it should be JSON, and it should be the name of the grocery item to buy. It should be the type of grocery item to buy so that I can sort it by type and go to the right section and buy all of those groceries in that section. For example, produce. Apples would be under produce. So it would have in the JSON, it would have at least the name of the grocery item, apples, for example, and then it would have the type, which is produce. And I&#x27;d like to add calories. So maybe for all of the grocery items, I&#x27;d like to add the number of calories that item has. If you know how many calories an grocery item will have, please add that in. And give me a few test entries in the JSON file for now. Apples, salad, scones, chicken thighs, that&#x27;s good for now. But let&#x27;s create that JSON file and that page for the shopping and write those JSON entries dynamically into the page as a customized Bootstrap 5 list item.</p>
+         </div>
+      </li>
+      <li class="entry right">
+         <div class="box">
+            <div class="meta"><span class="num">#10</span><time datetime="2026-11-28T20:06:14.236Z">Nov 28, 2026 · 3:06 PM</time></div>
+            <p>Yes, add it</p>
+         </div>
+      </li>
+      <li class="entry left">
+         <div class="box">
+            <div class="meta"><span class="num">#11</span><time datetime="2026-11-28T20:07:44.565Z">Nov 28, 2026 · 3:07 PM</time></div>
+            <p>replace the icons on the menus.html page with Font Awesome icons instead of pictures of arms and legs and Z&#x27;s. Replace them with Font Awesome.</p>
+         </div>
+      </li>
+      <li class="entry right">
+         <div class="box">
+            <div class="meta"><span class="num">#12</span><time datetime="2026-11-28T20:09:24.977Z">Nov 28, 2026 · 3:09 PM</time></div>
+            <p>Add padding to the page on menus. It&#x27;s very tight against the right and left side, so add a bigger gutter. And menus, the word menus should be in the center, centered, and make that all caps. And make that HTML color chocolate. Make the icons for the days, Monday, Tuesday, Wednesday, etc. Make those half opacity, dark gray, not orange.</p>
+         </div>
+      </li>
+      <li class="entry left">
+         <div class="box">
+            <div class="meta"><span class="num">#13</span><time datetime="2026-11-28T20:10:28.640Z">Nov 28, 2026 · 3:10 PM</time></div>
+            <p>add vertical margin between the Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday list items. Let&#x27;s give some space between each so that they each look like individual buttons, but they still kind of look like part of the same list. Just want them to be a little bit more distinguished. And let&#x27;s make all of the day names caps and a little bit larger. All caps and a little bit larger.</p>
+         </div>
+      </li>
+      <li class="entry right">
+         <div class="box">
+            <div class="meta"><span class="num">#14</span><time datetime="2026-11-28T20:11:32.444Z">Nov 28, 2026 · 3:11 PM</time></div>
+            <p>Now let&#x27;s make breakfast, lunch, dinner, and snacks for each day slightly bigger and bold. Just a little bit bigger in size and make it bold. Let&#x27;s make the chevron or the greater than icon a tiny bit bigger as well.</p>
+         </div>
+      </li>
+      <li class="entry left">
+         <div class="box">
+            <div class="meta"><span class="num">#15</span><time datetime="2026-11-28T20:14:01.840Z">Nov 28, 2026 · 3:14 PM</time></div>
+            <p>For the footer, I&#x27;d like you to make the copyright, I&#x27;d like you to make that left aligned and make it a light gray color. And then I&#x27;d like you to put another nav bar on top of it. And we&#x27;re going to add buttons to that. There are going to be 3 buttons. The leftmost button is going to be a back button. The middle button is going to be the menus icon. And the right button is going to be the shopping icon, so that from any screen they can get to those main screens. Link them to the back button on each page should go to the page that it just came from. And the menus should go to menus.html. Shopping should go to shopping.html.</p>
+         </div>
+      </li>
+      <li class="entry right">
+         <div class="box">
+            <div class="meta"><span class="num">#16</span><time datetime="2026-11-28T20:15:11.034Z">Nov 28, 2026 · 3:15 PM</time></div>
+            <p>Yes, pin it</p>
+         </div>
+      </li>
+      <li class="entry left">
+         <div class="box">
+            <div class="meta"><span class="num">#17</span><time datetime="2026-11-28T20:16:35.151Z">Nov 28, 2026 · 3:16 PM</time></div>
+            <p>This is looking really good so far. The copyright footer, I want that also to be stuck at the very bottom. I want the color of the text to be a very silver or medium gray color. So it should be readable, but just barely. It&#x27;s not that important. It should be below the navigation menus. And I want both of those to be sticky. So you could probably put them inside of a single div. Who knows?</p>
+         </div>
+      </li>
+      <li class="entry right">
+         <div class="box">
+            <div class="meta"><span class="num">#18</span><time datetime="2026-11-28T20:18:39.323Z">Nov 28, 2026 · 3:18 PM</time></div>
+            <p>Center the copyright again, but give more space between the buttons and the copyright. More vertical space.</p>
+         </div>
+      </li>
+      <li class="entry left">
+         <div class="box">
+            <div class="meta"><span class="num">#19</span><time datetime="2026-11-28T20:20:44.922Z">Nov 28, 2026 · 3:20 PM</time></div>
+            <p>Whatever day is open, I&#x27;d like all of those to have a slightly different background than the white backgrounds of the other ones. So for the accordion right now, it&#x27;s producing a kind of tangerine color, and Monday gets changed to a kind of orange color. What I&#x27;d like that to be is a dark black for the one that&#x27;s open. And that one should have a white text of the day name, and then a light gray icon when it&#x27;s open. And then a whatever background is the same as an alert hyphen secondary for Bootstrap 5 alerts. I&#x27;d like that color for the sub links, breakfast, lunch, dinner, and snacks for the day that has been opened. Let&#x27;s try that.</p>
+         </div>
+      </li>
+      <li class="entry right">
+         <div class="box">
+            <div class="meta"><span class="num">#20</span><time datetime="2026-11-28T20:23:51.055Z">Nov 28, 2026 · 3:23 PM</time></div>
+            <p>replace the logo.svg with the current logo in that same folder. Which is dia.png.</p>
+         </div>
+      </li>
+      <li class="entry left">
+         <div class="box">
+            <div class="meta"><span class="num">#21</span><time datetime="2026-11-28T20:29:29.137Z">Nov 28, 2026 · 3:29 PM</time></div>
+            <p>All orange like colors should be adjusted to: dd7119 hex</p>
+         </div>
+      </li>
+      <li class="entry right">
+         <div class="box">
+            <div class="meta"><span class="num">#22</span><time datetime="2026-11-28T20:30:14.806Z">Nov 28, 2026 · 3:30 PM</time></div>
+            <p>On the menus page, the back button should point to the home page.</p>
+         </div>
+      </li>
+      <li class="entry left">
+         <div class="box">
+            <div class="meta"><span class="num">#23</span><time datetime="2026-11-28T20:31:56.083Z">Nov 28, 2026 · 3:31 PM</time></div>
+            <p>Now I&#x27;m going to need you to create a whole bunch of pages. So for the Monday breakfast page, it should be all lowercase, monday-breakfast.html. Then there should be a monday-lunch.html. Then there should be a monday-dinner.html and a monday-snacks.html. You should do that for each of the days. So Tuesday-breakfast.html, etc. Go create all of those pages. They have to have the same headers and footers, but the title of the page, which is, I&#x27;m on the menus page right now, the title should be the same, orange colored font, same size, and it should say Monday breakfast, or Tuesday breakfast, or Monday lunch, or Tuesday dinner, etc. Whatever the page is, it should have that as the title at the top of the page.</p>
+         </div>
+      </li>
+      <li class="entry right">
+         <div class="box">
+            <div class="meta"><span class="num">#24</span><time datetime="2026-11-28T20:37:00.645Z">Nov 28, 2026 · 3:37 PM</time></div>
+            <p>Back on the shopping page, I&#x27;d like to put an icon in the bottom right, and it should be sticky though. So it should be on top of other items as you scroll down the page. And you should be able to add a shopping item to the list. It should have all of the requisite fields corresponding to the JSON object.</p>
+         </div>
+      </li>
+      <li class="entry left">
+         <div class="box">
+            <div class="meta"><span class="num">#25</span><time datetime="2026-11-29T00:20:45.959Z">Nov 28, 2026 · 7:20 PM</time></div>
+            <p>Yes, add delete</p>
+         </div>
+      </li>
+      <li class="entry right">
+         <div class="box">
+            <div class="meta"><span class="num">#26</span><time datetime="2026-11-29T00:21:57.967Z">Nov 28, 2026 · 7:21 PM</time></div>
+            <p>Not now</p>
+         </div>
+      </li>
+      <li class="entry left">
+         <div class="box">
+            <div class="meta"><span class="num">#27</span><time datetime="2026-11-29T00:22:47.609Z">Nov 28, 2026 · 7:22 PM</time></div>
+            <p>@&quot;/Users/rharriso/Desktop/favicon.ico&quot;
+make the undo notification last for 30 seconds to give me an opportunity of at least 30 seconds to undo before disappearing the notification.
+
+I&#x27;d also like you to create the favicon from files that I placed in the image folder that are these files.</p>
+         </div>
+      </li>
+      <li class="entry right">
+         <div class="box">
+            <div class="meta"><span class="num">#28</span><time datetime="2026-11-29T00:26:02.537Z">Nov 28, 2026 · 7:26 PM</time></div>
+            <p>Let&#x27;s add a button to the homepage for restaurants. Restaurants will be connected to a JSON file that lists local restaurants. It should have the name of the restaurant, the phone, which becomes a link to call that restaurant, and a description, a very short, concise description of what kinds of food that restaurant has. I should have a restaurants.html page that lists these restaurants that the button points to. There should be a plus button in the bottom right corner, as there is on the other page, to add a restaurant. And that should pop up a modal with the information about restaurants. I also want to give it a number of stars, up to 5 stars. Place that on the card. The card should be more landscape orientation, since there isn&#x27;t much to add to the card other than the name of the restaurant, which should be a blue link that links to the actual URL of the restaurant, a short description of the food, a phone number link below, which when tapped will call the restaurant. And then at the bottom, a 5-star rating on the left with outline of yellow stars. And when a star rating is tapped, the stars fill in solid. And then on the right of the stars should be a trash can to delete and a pencil to edit. Those 2 icons should be on the right. Let&#x27;s see what that looks like.</p>
+         </div>
+      </li>
+      <li class="entry left">
+         <div class="box">
+            <div class="meta"><span class="num">#29</span><time datetime="2026-11-29T00:29:21.567Z">Nov 28, 2026 · 7:29 PM</time></div>
+            <p>Yes, add it</p>
+         </div>
+      </li>
+      <li class="entry right">
+         <div class="box">
+            <div class="meta"><span class="num">#30</span><time datetime="2026-11-29T00:30:35.022Z">Nov 28, 2026 · 7:30 PM</time></div>
+            <p>The add buttons at the bottom right corner of shopping and restaurants should be the blue color, the primary blue button color. And the link, that is the phone number on the restaurants page, should be that bright blue color as well, because it is an affordance, a link.</p>
+         </div>
+      </li>
+      <li class="entry left">
+         <div class="box">
+            <div class="meta"><span class="num">#31</span><time datetime="2026-11-29T00:31:21.019Z">Nov 28, 2026 · 7:31 PM</time></div>
+            <p>Get rid of the leftmost border on the restaurants page for the cards. There&#x27;s an orange thin leftmost border. Get rid of that.</p>
+         </div>
+      </li>
+      <li class="entry right">
+         <div class="box">
+            <div class="meta"><span class="num">#32</span><time datetime="2026-11-29T00:31:47.361Z">Nov 28, 2026 · 7:31 PM</time></div>
+            <p>The title of the restaurants page should be exactly the same as the menus title. So copy that style over.</p>
+         </div>
+      </li>
+      <li class="entry left">
+         <div class="box">
+            <div class="meta"><span class="num">#33</span><time datetime="2026-11-29T00:32:15.421Z">Nov 28, 2026 · 7:32 PM</time></div>
+            <p>Please copy that style over to the shopping page as well.</p>
+         </div>
+      </li>
+      <li class="entry right">
+         <div class="box">
+            <div class="meta"><span class="num">#34</span><time datetime="2026-11-29T00:44:55.368Z">Nov 28, 2026 · 7:44 PM</time></div>
+            <p>I&#x27;ve added 5 images. To the image folder in a subfolder I believe I called it food. Those 5 images should be a backdrop for the homepage, but only the homepage. I don&#x27;t want them on the other pages. But for the homepage, I would like them to take up all of the fit to all of the backdrop but I&#x27;d like to have an overlay a black overlay with 50% opacity on top of it, so that the menu buttons pop. Make the images random. Make the images random so that when you visit the home page, the new random image shows is the backdrop to the page. But don&#x27;t forget the overlay, black with 50% opacity so that the buttons pop.</p>
+         </div>
+      </li>
+      <li class="entry left">
+         <div class="box">
+            <div class="meta"><span class="num">#35</span><time datetime="2026-11-29T00:46:10.099Z">Nov 28, 2026 · 7:46 PM</time></div>
+            <p>Remove the orange border around the buttons on the home page and give a little bit more spacing between them.</p>
+         </div>
+      </li>
+      <li class="entry right">
+         <div class="box">
+            <div class="meta"><span class="num">#36</span><time datetime="2026-11-29T00:58:26.752Z">Nov 28, 2026 · 7:58 PM</time></div>
+            <p>On each of the pages, such as Monday breakfast, Tuesday lunch, etc., I want a list that is drag and droppable, sortable, resortable using jQuery UI. Add a little handle of the 6 dots on the right to indicate moving up and down. It should pull from a json file that corresponds to that page. The page should also have a plus button at the bottom to add additional dishes. The dishes should have a name of the dish or title of the dish, a short description. You should be able to open with a little drop-down button the card further to see the recipe. A basic recipe for the dish. That&#x27;s just a text. Field. There should be a delete icon and a pencil icon somewhere on the horizontal card to edit the dish or to delete the dish. There should be the same kind of meal deleted and then undo option that pops up, an alert or notification that pops up. And when it pops up, you have 30 seconds to click undo before it deletes it permanently. I need this kind of structure on every single page for the Monday breakfast, Tuesday lunch, etc. All of those pages need to have their own JSON and all of this functionality added.</p>
+         </div>
+      </li>
+      <li class="entry left">
+         <div class="box">
+            <div class="meta"><span class="num">#37</span><time datetime="2026-11-29T01:03:08.575Z">Nov 28, 2026 · 8:03 PM</time></div>
+            <p>I need a reset button on the shopping page, or after I&#x27;ve done my shopping and ticked off each of the boxes, I need to reset it.</p>
+         </div>
+      </li>
+      <li class="entry right">
+         <div class="box">
+            <div class="meta"><span class="num">#38</span><time datetime="2026-11-29T01:04:27.206Z">Nov 28, 2026 · 8:04 PM</time></div>
+            <p>The tick boxes should be blue because they are links or affordances that can be clicked on. The reset list should be blue outlined until activated, and then it should be blue.</p>
+         </div>
+      </li>
+      <li class="entry left">
+         <div class="box">
+            <div class="meta"><span class="num">#39</span><time datetime="2026-11-29T01:05:54.677Z">Nov 28, 2026 · 8:05 PM</time></div>
+            <p>The reset list, until activated, should actually be gray or secondary or light, whatever Bootstrap version 5 has for grayed out, basically, and then should turn blue when there is at least one item has been ticked so that the button activates. Make it gray though until activation. Should be gray when you can&#x27;t click on it, basically, to reset the list. Also remove the orange border around the left side of the items.</p>
+         </div>
+      </li>
+      <li class="entry right">
+         <div class="box">
+            <div class="meta"><span class="num">#40</span><time datetime="2026-11-29T01:07:23.293Z">Nov 28, 2026 · 8:07 PM</time></div>
+            <p>The circled number next to the items, categories, bakery, meat, produce, the circled number should be secondary gray probably.</p>
+         </div>
+      </li>
+      <li class="entry left">
+         <div class="box">
+            <div class="meta"><span class="num">#41</span><time datetime="2026-11-29T01:07:38.392Z">Nov 28, 2026 · 8:07 PM</time></div>
+            <p>Let&#x27;s make it a lighter gray.</p>
+         </div>
+      </li>
+      <li class="entry right">
+         <div class="box">
+            <div class="meta"><span class="num">#42</span><time datetime="2026-11-29T01:09:11.390Z">Nov 28, 2026 · 8:09 PM</time></div>
+            <p>Give me a little bit more padding, like what you have on the menus page for the shopping and restaurants, for the main pages content area for those pages.</p>
+         </div>
+      </li>
+      <li class="entry left">
+         <div class="box">
+            <div class="meta"><span class="num">#43</span><time datetime="2026-11-29T01:11:00.452Z">Nov 28, 2026 · 8:11 PM</time></div>
+            <p>For the restaurants page, I&#x27;m going to need a label. Perhaps that goes to the right of the name, all the way to the right of the top right of the card, up next to where the name is. And it should be the type of food: Korean, Thai, Chinese, Indian, American, and anything else you can think of. And I need a drop down to search by food type, to sort by food type. At the top of the page.</p>
+         </div>
+      </li>
+      <li class="entry right">
+         <div class="box">
+            <div class="meta"><span class="num">#44</span><time datetime="2026-11-29T01:13:19.243Z">Nov 28, 2026 · 8:13 PM</time></div>
+            <p>Flip the trash can and the pencil icons for the restaurants. Get rid of the 5-star rating system. And instead have up to 3 $ signs so that we can rate the prices. In all the test data, just make them, the first one, Sample Taqueria, be $1 sign. Sample Noodle House, $2 signs. Sample Grill be $3 signs.</p>
+         </div>
+      </li>
+      <li class="entry left">
+         <div class="box">
+            <div class="meta"><span class="num">#45</span><time datetime="2026-11-29T01:14:45.228Z">Nov 28, 2026 · 8:14 PM</time></div>
+            <p>Keep the $signs the same orange color that we use for headers. And replace Vietnamese category with Asian.</p>
+         </div>
+      </li>
+      <li class="entry right">
+         <div class="box">
+            <div class="meta"><span class="num">#46</span><time datetime="2026-11-29T01:15:34.230Z">Nov 28, 2026 · 8:15 PM</time></div>
+            <p>Instead of Mexican, put Latino. Add Italian.</p>
+         </div>
+      </li>
+      <li class="entry left">
+         <div class="box">
+            <div class="meta"><span class="num">#47</span><time datetime="2026-11-29T01:16:56.564Z">Nov 28, 2026 · 8:16 PM</time></div>
+            <p>Add another drop-down right next to all food types. It should take up the rest of the width next to the all food types. And it should be should say any price, or then show 1 star, 2 stars, 3 stars. Sorry, $1 sign, $2 signs, $3 signs, as a ability to sort how pricey things should be. The $sign sorting doesn&#x27;t override the all food types sorting. They both should be applied together to sorting the list.</p>
+         </div>
+      </li>
+      <li class="entry right">
+         <div class="box">
+            <div class="meta"><span class="num">#48</span><time datetime="2026-11-29T01:18:58.595Z">Nov 28, 2026 · 8:18 PM</time></div>
+            <p>and a reset button up at the top like you did on the other pages.</p>
+         </div>
+      </li>
+      <li class="entry left">
+         <div class="box">
+            <div class="meta"><span class="num">#49</span><time datetime="2026-11-29T01:23:36.091Z">Nov 28, 2026 · 8:23 PM</time></div>
+            <p>Let&#x27;s make all headers dark black. So menu, shopping, restaurants at the top of those pages, those should be dark black.</p>
+         </div>
+      </li>
+      <li class="entry right">
+         <div class="box">
+            <div class="meta"><span class="num">#50</span><time datetime="2026-11-29T01:24:07.223Z">Nov 28, 2026 · 8:24 PM</time></div>
+            <p>On the menus page, breakfast, lunch, dinner, snacks, those, and the chevrons that correspond to them should be the orange color. We&#x27;re going to use the orange color for the affordance color, not blue.</p>
+         </div>
+      </li>
+      <li class="entry left">
+         <div class="box">
+            <div class="meta"><span class="num">#51</span><time datetime="2026-11-29T01:25:41.217Z">Nov 28, 2026 · 8:25 PM</time></div>
+            <p>Bakery, meat, produce, and the icons next to them should be black.</p>
+         </div>
+      </li>
+      <li class="entry right">
+         <div class="box">
+            <div class="meta"><span class="num">#52</span><time datetime="2026-11-29T01:26:14.873Z">Nov 28, 2026 · 8:26 PM</time></div>
+            <p>Make the names of the restaurants less bold.</p>
+         </div>
+      </li>
+      <li class="entry left">
+         <div class="box">
+            <div class="meta"><span class="num">#53</span><time datetime="2026-11-29T01:27:15.566Z">Nov 28, 2026 · 8:27 PM</time></div>
+            <p>Make breakfast, lunch, dinner, snacks, and the chevrons that correspond to them slightly less bold.</p>
+         </div>
+      </li>
+      <li class="entry right">
+         <div class="box">
+            <div class="meta"><span class="num">#54</span><time datetime="2026-11-29T01:28:11.809Z">Nov 28, 2026 · 8:28 PM</time></div>
+            <p>Try making the chevrons a chevron in a circle with them being white chevrons but in an orange circle.</p>
+         </div>
+      </li>
+      <li class="entry left">
+         <div class="box">
+            <div class="meta"><span class="num">#55</span><time datetime="2026-11-29T01:28:36.152Z">Nov 28, 2026 · 8:28 PM</time></div>
+            <p>Make the circle smaller and the chevrons bigger.</p>
+         </div>
+      </li>
+      <li class="entry right">
+         <div class="box">
+            <div class="meta"><span class="num">#56</span><time datetime="2026-11-29T01:31:26.057Z">Nov 28, 2026 · 8:31 PM</time></div>
+            <p>Make the dollar signs that are selected black, but the ones that aren&#x27;t there, keep them the same gray. So for example, sample taqueria is $1 sign. It&#x27;s orange. That should be black, but the other two that are not active should be the same gray that they are. And do that for all of them.</p>
+         </div>
+      </li>
+      <li class="entry left">
+         <div class="box">
+            <div class="meta"><span class="num">#57</span><time datetime="2026-11-29T11:28:57.574Z">Nov 29, 2026 · 6:28 AM</time></div>
+            <p>I&#x27;d like to add a series of restaurants in South Bend. I&#x27;d like you to do the research for me, but also to put them into the restaurants page in the appropriate JSON structure so that they load into the page. You are to do the research for the type based on the types that I have, If you see a type that doesn&#x27;t fit into the type I have, such as Latino or Asian, for the type of food, then I want you to ask me a question about it. Here are the restaurants. Cambodian Thai, Zing, Franky&#x27;s Tacos, Yellow Cat Cafe, Early Bird Eatery, Pancake House, Hall&#x27;s Kitchen, Amici, Mediterranean Market, Port of Peri Peri, Those are restaurants I&#x27;d like you to add. In terms of $signs, Cambodian Thai is 2, Frankie&#x27;s Tacos 1, Yellow Cat Cafe 1, Early Bird Eatery 2, Pancake House 1, Hall&#x27;s Kitchen 1, Amici 2, Mediterranean Market 1, Port of Peri Peri 2, and add Ginya, spelled Jinya. Ginya is Asian food, and is a two. Creasian is another restaurant And it&#x27;s Asian. And it is a 1. Okay, let&#x27;s build those into the JSON file for restaurants. And let&#x27;s go to the website, if you can, and find a simple, concise description for the description field.</p>
+         </div>
+      </li>
+      <li class="entry right">
+         <div class="box">
+            <div class="meta"><span class="num">#58</span><time datetime="2026-11-29T12:23:16.917Z">Nov 29, 2026 · 7:23 AM</time></div>
+            <p>Yes, remove samples</p>
+         </div>
+      </li>
+      <li class="entry left">
+         <div class="box">
+            <div class="meta"><span class="num">#59</span><time datetime="2026-11-29T12:24:02.662Z">Nov 29, 2026 · 7:24 AM</time></div>
+            <p>Cambodian Thai is Asian. Xing Japanese Fusion is Asian. Early Bird Eatery and Original Pancake House are breakfast.</p>
+         </div>
+      </li>
+      <li class="entry right">
+         <div class="box">
+            <div class="meta"><span class="num">#60</span><time datetime="2026-11-29T12:24:56.101Z">Nov 29, 2026 · 7:24 AM</time></div>
+            <p>Yes, make it Breakfast</p>
+         </div>
+      </li>
+      <li class="entry left">
+         <div class="box">
+            <div class="meta"><span class="num">#61</span><time datetime="2026-11-29T12:26:14.881Z">Nov 29, 2026 · 7:26 AM</time></div>
+            <p>On the drop downs for restaurants, I like the numbers in parentheses next to everything except all food types and any price. Those should not have numbers next to them because they don&#x27;t make sense.</p>
+         </div>
+      </li>
+      <li class="entry right">
+         <div class="box">
+            <div class="meta"><span class="num">#62</span><time datetime="2026-11-29T12:27:13.600Z">Nov 29, 2026 · 7:27 AM</time></div>
+            <p>Could you not find a web page for Cambodian Thai, Frankie&#x27;s Tacos, or Zing Fusion? Because I don&#x27;t see those on the cards linked to the titles.</p>
+         </div>
+      </li>
+      <li class="entry left">
+         <div class="box">
+            <div class="meta"><span class="num">#63</span><time datetime="2026-11-29T12:30:25.957Z">Nov 29, 2026 · 7:30 AM</time></div>
+            <p>If I&#x27;m using the version I push out to GitHub Pages and I click Add to Restaurants, does that add directly to the JSON file or no?</p>
+         </div>
+      </li>
+      <li class="entry right">
+         <div class="box">
+            <div class="meta"><span class="num">#64</span><time datetime="2026-11-29T12:31:38.066Z">Nov 29, 2026 · 7:31 AM</time></div>
+            <p>What would a GitHub sign-in involve?</p>
+         </div>
+      </li>
+      <li class="entry left">
+         <div class="box">
+            <div class="meta"><span class="num">#65</span><time datetime="2026-11-29T12:33:58.885Z">Nov 29, 2026 · 7:33 AM</time></div>
+            <p>no, that&#x27;s okay. But I would like to add on my phone, but then when I get home to my desktop to finalize any additions. Is such or similar workflow possible?</p>
+         </div>
+      </li>
+      <li class="entry right">
+         <div class="box">
+            <div class="meta"><span class="num">#66</span><time datetime="2026-11-29T12:37:02.646Z">Nov 29, 2026 · 7:37 AM</time></div>
+            <p>Could we try the one where there&#x27;s an export button and it shows the number of recent updates, and the adjusted json gets sent in an email to rharriso@nd.edu for replacement in the repo. In the email should also any instructions on what to do with the file. Is that possible?</p>
+         </div>
+      </li>
+      <li class="entry left">
+         <div class="box">
+            <div class="meta"><span class="num">#67</span><time datetime="2026-11-29T12:43:05.048Z">Nov 29, 2026 · 7:43 AM</time></div>
+            <p>export button does nothing</p>
+         </div>
+      </li>
+      <li class="entry right">
+         <div class="box">
+            <div class="meta"><span class="num">#68</span><time datetime="2026-11-29T12:45:03.376Z">Nov 29, 2026 · 7:45 AM</time></div>
+            <p>Also, the restaurants should be alphabetized when they are loaded into the page.</p>
+         </div>
+      </li>
+      <li class="entry left">
+         <div class="box">
+            <div class="meta"><span class="num">#69</span><time datetime="2026-11-29T12:51:29.712Z">Nov 29, 2026 · 7:51 AM</time></div>
+            <p>Just remove The from early bird eatery is easier.</p>
+         </div>
+      </li>
+      <li class="entry right">
+         <div class="box">
+            <div class="meta"><span class="num">#70</span><time datetime="2026-11-29T12:52:27.976Z">Nov 29, 2026 · 7:52 AM</time></div>
+            <p>Let&#x27;s, in the export changes modal that pops up, let&#x27;s remove the email button and make the copy button the orange button, the main button, the only button. And let&#x27;s say tap copy and paste the JSON into an email to rharriso@nd.edu. Let&#x27;s have that be the note.</p>
+         </div>
+      </li>
+      <li class="entry left">
+         <div class="box">
+            <div class="meta"><span class="num">#71</span><time datetime="2026-11-29T12:53:15.671Z">Nov 29, 2026 · 7:53 AM</time></div>
+            <p>Let&#x27;s make the modal a little bit smaller too.</p>
+         </div>
+      </li>
+      <li class="entry right">
+         <div class="box">
+            <div class="meta"><span class="num">#72</span><time datetime="2026-11-29T12:54:48.516Z">Nov 29, 2026 · 7:54 AM</time></div>
+            <p>Let&#x27;s give a little bit more padding then to the body of the modal</p>
+         </div>
+      </li>
+      <li class="entry left">
+         <div class="box">
+            <div class="meta"><span class="num">#73</span><time datetime="2026-11-29T12:56:06.386Z">Nov 29, 2026 · 7:56 AM</time></div>
+            <p>Okay, then let&#x27;s restore the modal and remove the padding I just added. I think you&#x27;re right about that. I will also need this same functionality for the shopping items.</p>
+         </div>
+      </li>
+      <li class="entry right">
+         <div class="box">
+            <div class="meta"><span class="num">#74</span><time datetime="2026-11-29T12:57:42.900Z">Nov 29, 2026 · 7:57 AM</time></div>
+            <p>On the restaurant&#x27;s cards, I need a little bit more spacing between the first line, which has the title and the badge of the restaurant type, and the description. Maybe can you add some margin top to the description to push it down a little bit, or in some way make it so the description isn&#x27;t running very closely into the badge on the far right of the restaurant type.</p>
+         </div>
+      </li>
+      <li class="entry left">
+         <div class="box">
+            <div class="meta"><span class="num">#75</span><time datetime="2026-11-29T12:58:45.984Z">Nov 29, 2026 · 7:58 AM</time></div>
+            <p>When does the export button clear? If I&#x27;ve emailed myself, when I click the copy button on the export changes modal, and the export changes modal should say export updates, and updates should be capital U. Once I click the copy button, when does the export button reset to 0? How does that work?</p>
+         </div>
+      </li>
+      <li class="entry right">
+         <div class="box">
+            <div class="meta"><span class="num">#76</span><time datetime="2026-11-29T13:01:56.777Z">Nov 29, 2026 · 8:01 AM</time></div>
+            <p>Let&#x27;s keep it simple. And for both of the modal functionalities on shopping and restaurants, let&#x27;s have the button say copy ampersand clear, capital C on both copy and clear. And when that button is clicked, the modal closes and the export button resets. We&#x27;ll just keep it that way and trust that I will immediately send it to myself.</p>
+         </div>
+      </li>
+      <li class="entry left">
+         <div class="box">
+            <div class="meta"><span class="num">#77</span><time datetime="2026-11-30T13:48:34.660Z">Nov 30, 2026 · 8:48 AM</time></div>
+            <p>On the restaurants page, let&#x27;s move the label of the food type, for example, Asian or breakfast, etc., down between and evenly distributed between the money dollar signs or price area and the pencil and trash can icons. Let&#x27;s make them all evenly distributed on the bottom of the card.</p>
+         </div>
+      </li>
+      <li class="entry right">
+         <div class="box">
+            <div class="meta"><span class="num">#78</span><time datetime="2026-11-30T13:50:58.551Z">Nov 30, 2026 · 8:50 AM</time></div>
+            <p>On the restaurant&#x27;s cards, up across from the title or name of the restaurant at the top, in the top right corner, let&#x27;s add a gold, no, make it orange outline star. And when tapped, it will fill into solid. And that&#x27;s our favorites. So we can favorite our cards, and we&#x27;ll need to add in the menu for food type, we&#x27;ll need to add favorites and then a divider, and then the foods can start in the dropdown at the top.</p>
+         </div>
+      </li>
+      <li class="entry left">
+         <div class="box">
+            <div class="meta"><span class="num">#79</span><time datetime="2026-11-30T13:52:24.682Z">Nov 30, 2026 · 8:52 AM</time></div>
+            <p>Let&#x27;s add a divider between favorites and all food types in that same divider. Sorry, in that same dropdown.</p>
+         </div>
+      </li>
+      <li class="entry right">
+         <div class="box">
+            <div class="meta"><span class="num">#80</span><time datetime="2026-11-30T13:53:09.323Z">Nov 30, 2026 · 8:53 AM</time></div>
+            <p>Is it possible for the divider to go all the way across, or is that too difficult?</p>
+         </div>
+      </li>
+      <li class="entry left">
+         <div class="box">
+            <div class="meta"><span class="num">#81</span><time datetime="2026-11-30T13:54:54.579Z">Nov 30, 2026 · 8:54 AM</time></div>
+            <p>The dividers don&#x27;t go all the way across in the drop down still. They&#x27;re still not working. They do go all the way across on the cards, but I actually would prefer they not go all the way across on the cards. Is that possible?</p>
+         </div>
+      </li>
+      <li class="entry right">
+         <div class="box">
+            <div class="meta"><span class="num">#82</span><time datetime="2026-11-30T13:55:32.918Z">Nov 30, 2026 · 8:55 AM</time></div>
+            <p>Keep it native</p>
+         </div>
+      </li>
+      <li class="entry left">
+         <div class="box">
+            <div class="meta"><span class="num">#83</span><time datetime="2026-11-30T13:56:51.055Z">Nov 30, 2026 · 8:56 AM</time></div>
+            <p>Currently, I believe the export button sends the entire replacement JSON file. I&#x27;d prefer it only email me the additional JSON objects that have been added.</p>
+         </div>
+      </li>
+      <li class="entry right">
+         <div class="box">
+            <div class="meta"><span class="num">#84</span><time datetime="2026-11-30T13:58:04.754Z">Nov 30, 2026 · 8:58 AM</time></div>
+            <p>Never mind. Email me the entire JSON file. That would be better because I don&#x27;t know what has been changed and where to find those objects. It would be more difficult. So continue to send the entire JSON object with new and changed JSON objects as you were doing before.</p>
+         </div>
+      </li>
+      <li class="entry left">
+         <div class="box">
+            <div class="meta"><span class="num">#85</span><time datetime="2026-11-30T14:01:07.787Z">Nov 30, 2026 · 9:01 AM</time></div>
+            <p>In a card, the $sign is clickable. I can actually click that and it will change in the card. That should not be allowable or editable until I have clicked the pencil icon and changed it in the actual editing form.</p>
+         </div>
+      </li>
+      <li class="entry right">
+         <div class="box">
+            <div class="meta"><span class="num">#86</span><time datetime="2026-11-30T14:05:08.221Z">Nov 30, 2026 · 9:05 AM</time></div>
+            <p>On the edit screen for restaurants, make the R in restaurant capitalized in the title of the modal. After price, add per person, per lowercase p, person capital P.</p>
+         </div>
+      </li>
+      <li class="entry left">
+         <div class="box">
+            <div class="meta"><span class="num">#87</span><time datetime="2026-11-30T14:07:49.267Z">Nov 30, 2026 · 9:07 AM</time></div>
+            <p>after Price per Person, add a space, then (less than $25 | $50 | $100)
+
+Make it slightly smaller and secondary gray.</p>
+         </div>
+      </li>
+      <li class="entry right">
+         <div class="box">
+            <div class="meta"><span class="num">#88</span><time datetime="2026-11-30T17:55:21.451Z">Nov 30, 2026 · 12:55 PM</time></div>
+            <p>On the restaurant&#x27;s cards, just below the phone number, spaced down a little bit from the phone number, I need an accordion that can list out things that we normally order from the place. And that absolutely needs to be tracked in the JSON file as well. You can do the same way that you set it up with the recipes.</p>
+         </div>
+      </li>
+      <li class="entry left">
+         <div class="box">
+            <div class="meta"><span class="num">#89</span><time datetime="2026-11-30T20:28:05.011Z">Nov 30, 2026 · 3:28 PM</time></div>
+            <p>I want to make some changes to the menu pages. I want the barbell icon on Tuesday. I want the bed sleeper icon on Wednesday. And I want the barbell icon on Thursday as well.</p>
+         </div>
+      </li>
+      <li class="entry right">
+         <div class="box">
+            <div class="meta"><span class="num">#90</span><time datetime="2026-11-30T20:31:59.730Z">Nov 30, 2026 · 3:31 PM</time></div>
+            <p>I get to say in text link below the menus items, set my splits. And that should be a link to open a modal where Monday through Sunday is listed. The word Monday through Sunday, that should be on the right, but next to each day should have 3 possible icons: the barbell, the runner icon, or the bed. And you get to choose which one shows up on that day. And then there should be a button at the bottom that says Save My Splits. And the splits are saved to local storage, basically, so that they show up based on my choices from the modal.</p>
+         </div>
+      </li>
+      <li class="entry left">
+         <div class="box">
+            <div class="meta"><span class="num">#91</span><time datetime="2026-11-30T20:40:27.627Z">Nov 30, 2026 · 3:40 PM</time></div>
+            <p>create an html page with a line down the middle of the page. On each side of the line, alternating, add a slightly rounded corner box that has the prompts I&#x27;ve uploaded to this chat. Call it chat.html</p>
+         </div>
+      </li>
+   </ol>
+</body>
+</html>
